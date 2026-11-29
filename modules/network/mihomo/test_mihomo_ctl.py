@@ -528,6 +528,28 @@ class CoreOperationTests(unittest.TestCase):
         ):
             self.assertIsNone(self.core.node_selection())
 
+    def test_switch_subscription_repairs_a_config_without_outbound(self):
+        (self.core.settings.subscriptions_dir / "backup.cred").touch()
+        with (
+            patch.object(self.core, "controller_check"),
+            patch.object(
+                self.core, "outbound_selection",
+                side_effect=ctl.MihomoError("Mihomo controller request failed: 404"),
+            ),
+            patch.object(self.core, "template", return_value="mode: $MODE\n"),
+            patch.object(self.core, "applied_mode", return_value="rule"),
+            patch.object(self.core, "write_config") as write,
+            patch.object(self.core, "cleanup_runtime") as cleanup,
+            patch.object(self.core, "restart_mihomo") as restart,
+            patch.object(self.core, "select_outbound") as select,
+            patch.object(self.core, "set_active_subscription"),
+        ):
+            self.core.switch_subscription("backup")
+        write.assert_called_once_with("mode: $MODE\n", "rule")
+        cleanup.assert_called_once_with("tun")
+        restart.assert_called_once_with()
+        select.assert_called_once_with("sub-backup")
+
     def test_switch_subscription_selects_without_rebuilding(self):
         (self.core.settings.subscriptions_dir / "backup.cred").touch()
         with (

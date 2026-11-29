@@ -791,7 +791,13 @@ class MihomoCore:
         self.require_subscription(name)
         self.controller_check()
         group = f"{SUBSCRIPTION_GROUP_PREFIX}{name}"
-        if group not in self.outbound_selection().nodes:
+        try:
+            rendered = group in self.outbound_selection().nodes
+        except MihomoError:
+            # A config rendered before OUTBOUND existed has no such group, so
+            # the controller answers 404: treat it as stale and re-render.
+            rendered = False
+        if not rendered:
             self.write_config(self.template(), self.applied_mode())
             self.cleanup_runtime("tun")
             self.restart_mihomo()
