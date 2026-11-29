@@ -86,12 +86,15 @@ rules:
   - RULE-SET,cn_ip,DIRECT,no-resolve
   - MATCH,OUTBOUND
 
+# `proxy: DIRECT` keeps provider downloads off the proxy path: otherwise a dead
+# node blocks the rule sets too, and every rule falls through to MATCH.
 rule-providers:
   private_domain:
     type: http
     behavior: domain
     format: mrs
     interval: 86400
+    proxy: DIRECT
     path: ./providers/rules/private_domain.mrs
     url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"
 
@@ -100,6 +103,7 @@ rule-providers:
     behavior: domain
     format: mrs
     interval: 86400
+    proxy: DIRECT
     path: ./providers/rules/cn_domain.mrs
     url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
 
@@ -108,6 +112,7 @@ rule-providers:
     behavior: ipcidr
     format: mrs
     interval: 86400
+    proxy: DIRECT
     path: ./providers/rules/private_ip.mrs
     url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"
 
@@ -116,5 +121,6 @@ rule-providers:
     behavior: ipcidr
     format: mrs
     interval: 86400
+    proxy: DIRECT
     path: ./providers/rules/cn_ip.mrs
     url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"

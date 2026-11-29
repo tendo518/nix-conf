@@ -351,6 +351,8 @@ class CoreOperationTests(unittest.TestCase):
         self.assertIn("  subscription-airport:", rendered)
         self.assertIn('    url: "https://example.com/sub?token=1"', rendered)
         self.assertIn("    path: ./providers/subscription-airport.yaml", rendered)
+        # Provider downloads must not depend on a working proxy.
+        self.assertIn("    proxy: DIRECT", rendered)
         self.assertIn("      - sub-airport", rendered)
         self.assertIn("  - name: sub-airport", rendered)
         self.assertIn("      - auto-airport", rendered)

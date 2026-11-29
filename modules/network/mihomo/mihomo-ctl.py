@@ -438,6 +438,9 @@ def subscription_providers_document(subscriptions: Sequence[tuple[str, str]]) ->
                 f"    url: {json.dumps(url)}",
                 f"    path: ./providers/{provider}.yaml",
                 "    interval: 21600",
+                # Fetch subscriptions without the proxy: a dead node must not
+                # be able to block subscription or rule-set refreshes.
+                "    proxy: DIRECT",
                 "    health-check:",
                 "      enable: true",
                 f"      url: {HEALTH_CHECK_URL}",
@@ -789,7 +792,6 @@ class MihomoCore:
         self.controller_check()
         group = f"{SUBSCRIPTION_GROUP_PREFIX}{name}"
         if group not in self.outbound_selection().nodes:
-            # Added after the last render: materialize it before selecting.
             self.write_config(self.template(), self.applied_mode())
             self.cleanup_runtime("tun")
             self.restart_mihomo()
