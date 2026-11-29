@@ -956,6 +956,28 @@ assert not {'rich', 'typer', 'PyQt6'} & sys.modules.keys()
         remove.assert_called_once_with("lan-108")
         self.assertIn("next Mihomo start", result.output)
 
+    def test_cli_outbound_labels_exits_when_state_is_hidden(self):
+        def selection(group):
+            if group == "sub-demo":
+                return ctl.ProxySelection("demo", ("demo",))
+            raise ctl.MihomoError("Mihomo controller request failed: HTTP Error 404")
+
+        with (
+            patch.object(ctl.os, "geteuid", return_value=0),
+            patch.object(self.core, "exits_or_empty", return_value=()),
+            patch.object(
+                self.core, "outbound_selection",
+                return_value=ctl.ProxySelection("sub-demo", ("sub-demo", "lan-108")),
+            ),
+            patch.object(self.core, "proxy_selection", side_effect=selection),
+        ):
+            result = CliRunner().invoke(
+                ctl.create_cli(self.core), ["outbound"], input="q\n"
+            )
+        self.assertEqual(result.exit_code, 0, result.exception)
+        self.assertIn("lan-108", result.output)
+        self.assertIn("endpoint hidden", result.output)
+
     def test_cli_exit_list_shows_the_selected_endpoint(self):
         with (
             patch.object(ctl.os, "geteuid", return_value=0),

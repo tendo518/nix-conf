@@ -1852,14 +1852,12 @@ def create_cli(core: MihomoCore | None = None, console=None):
             table.add_column("Detail", min_width=16)
             table.add_column("Selected", justify="center")
             for index, item in enumerate(nodes, 1):
-                if item in endpoints:
-                    kind, detail = "exit", endpoints[item]
-                else:
+                try:
+                    detail = core.proxy_selection(item).selected
                     kind = "sub"
-                    try:
-                        detail = core.proxy_selection(item).selected
-                    except MihomoError:
-                        detail = "(unavailable)"
+                except MihomoError:
+                    # Leaf proxies (exit nodes) have no group entry.
+                    kind, detail = "exit", endpoints.get(item, "(endpoint hidden)")
                 selected = Text("●", style="bold green") if item == old else Text()
                 table.add_row(
                     str(index), Text(str(item)), Text(kind, style="dim"),
@@ -1889,6 +1887,7 @@ def create_cli(core: MihomoCore | None = None, console=None):
     @exit_app.command("list")
     def exit_list_command() -> None:
         """List the exit nodes."""
+        as_root()
         exits = core.exits()
         if not exits:
             warning("No exit nodes; add one with: mihomo-ctl exit add NAME --server HOST")
