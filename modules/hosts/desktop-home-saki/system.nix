@@ -37,7 +37,7 @@
 
         # Development & Browsing
         telegram-desktop
-        google-chrome
+        chromium
 
         darktable
         imagemagick

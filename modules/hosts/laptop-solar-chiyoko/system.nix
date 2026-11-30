@@ -52,7 +52,7 @@
         libcamera
         zathura
         telegram-desktop
-        google-chrome
+        chromium
         llm-agents.herdr-app # desktop GUI, backed by herdr-core
         llm-agents.chatgpt
 
