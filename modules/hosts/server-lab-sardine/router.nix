@@ -1,5 +1,5 @@
 # Soft-router configuration recovered from the running layout:
-#   WAN: wan0 (enp1s0, currently the wired port on 192.168.16.x, DHCP client)
+#   WAN: wan0 (enp1s0, DHCP client on the lab network)
 #   LAN: lan0 (enp2s0, static 192.168.11.1/24, dnsmasq DHCP + DNS)
 # Interface names are pinned to the onboard NIC MACs so WAN/LAN never swap.
 # Networking is managed by systemd-networkd.
@@ -69,11 +69,13 @@ _: {
     # 10.16.0.0/17) were previously advertised by desktop-lab-peace; the
     # server sits directly on 10.16.0.0/17 and reaches 172.18.x via the
     # default gateway, so routing is consolidated here.
-    host.tailscale.upFlags = [
-      "--advertise-routes=192.168.11.0/24,172.18.36.0/23,172.18.34.0/23,10.16.0.0/17"
-      "--accept-dns=false"
-    ];
-    services.tailscale.useRoutingFeatures = "server";
+    services.tailscale = {
+      useRoutingFeatures = "server";
+      extraSetFlags = [
+        "--accept-routes=false"
+        "--advertise-routes=192.168.11.0/24,172.18.36.0/23,172.18.34.0/23,10.16.0.0/17"
+      ];
+    };
 
     # LAN clients reach the router for DNS and DHCP.
     networking.firewall.interfaces.lan0 = {

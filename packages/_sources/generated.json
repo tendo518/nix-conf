@@ -281,6 +281,21 @@
         },
         "version": "0.1.5553"
     },
+    "tailscale-standalone": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tailscale-standalone",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-aydT6UadqGdOUVlKXi0gXMMXADfVe1AajfvyUPDGVBg=",
+            "type": "url",
+            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.3-macos.pkg"
+        },
+        "version": "1.106.3"
+    },
     "tencent-meeting-amd64": {
         "cargoLock": null,
         "date": null,

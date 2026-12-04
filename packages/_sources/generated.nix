@@ -158,6 +158,14 @@
       sha256 = "sha256-i0YzE92wgh3o5k4s3ZrgGyZwEYS1WOCS2yyS0FKyfbE=";
     };
   };
+  tailscale-standalone = {
+    pname = "tailscale-standalone";
+    version = "1.106.3";
+    src = fetchurl {
+      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.3-macos.pkg";
+      sha256 = "sha256-aydT6UadqGdOUVlKXi0gXMMXADfVe1AajfvyUPDGVBg=";
+    };
+  };
   tencent-meeting-amd64 = {
     pname = "tencent-meeting-amd64";
     version = "3.48.1.401";

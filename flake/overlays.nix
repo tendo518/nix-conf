@@ -23,6 +23,14 @@ in
       else
         { };
 
+    tailscale-standalone =
+      final: prev:
+      prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+        tailscale-standalone = final.callPackage ../packages/tailscale-standalone.nix {
+          sources = sourcesFor final;
+        };
+      };
+
     # TickTick overlay with macOS support (Pin version)
     ticktick = final: prev: {
       ticktick =

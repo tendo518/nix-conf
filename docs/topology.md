@@ -24,6 +24,25 @@ those aliases from `tailscale status --json`; enumerate peers with
 | `laptop-solar-modoka` | **Darwin** | tendo |
 | `server-lab-sardine` | NixOS | tendo |
 
+### Enrolling a machine
+
+Check `tailscale status` first. An enrolled machine reuses its local device
+identity across rebuilds and reboots. On NixOS, keep `/var/lib/tailscale` on
+persistent storage.
+
+- **NixOS** — On a fresh install, run `sudo tailscale up` and open the printed
+  login URL in a browser on any device. Once connected, `tailscaled-set.service`
+  applies the host's operator, DNS and subnet settings. Check its last run with
+  `journalctl -u tailscaled-set -b`.
+- **macOS** — Sign in from the Tailscale menu bar app. For a new profile, run
+  `tailscale set --accept-routes --accept-dns=false` as the logged-in user to
+  use the lab routes and keep the Mac's local DNS settings.
+- **Subnet router** — For a fresh install, complete enrollment from the LAN or
+  console and verify route approval on the new node in the admin console. The
+  four advertised prefixes are listed below. Tailnet access rules determine
+  which users and devices can reach them. Check the router's node key expiry in
+  the admin console so reauthentication can be scheduled while LAN access is available.
+
 ---
 
 ## 2. Server as LAN Router (physical / link layer)
@@ -43,17 +62,12 @@ Networking is `systemd-networkd`; interfaces pinned to onboard MACs
 - WAN = `wan0`, DHCP from lab, NAT exit for `lan0`.
 - LAN = `lan0`, static `192.168.11.1/24`, dnsmasq provides DNS+DHCP.
 
-> **Stale comment**: `router.nix` header still says WAN is `192.168.16.x`; the
-> running system is actually `10.16.26.24/17`. Edit the comment if you touch that
-> file.
-
 ---
 
 ## 3. Tailnet Subnet Routing
 
-Single subnet router: **`server-lab-sardine`** advertises all lab routes
-(`router.nix`); every other host accepts routes (default in `tailscale.nix` is
-`--accept-routes` + `useRoutingFeatures = "client"`).
+**`server-lab-sardine`** advertises the LAN and lab routes. It leaves route
+acceptance disabled. The other four hosts use those routes as clients.
 
 Advertised routes (**server**, after config lands):
 

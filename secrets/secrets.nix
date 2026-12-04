@@ -21,7 +21,6 @@ in
   # Include: your user key (for editing) + host keys (for decryption at boot).
   "tendo-password.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "root-password.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
-  "tailscale-authkey.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "github-nix-token.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "ssh-hosts.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
 }

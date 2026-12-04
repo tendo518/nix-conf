@@ -31,6 +31,12 @@ in
     else
       null;
 
+  tailscale-standalone =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      pkgs.callPackage ./tailscale-standalone.nix { inherit sources; }
+    else
+      null;
+
   # ticktick only available on darwin
   ticktick =
     if pkgs.stdenv.hostPlatform.isDarwin then
