@@ -59,11 +59,6 @@
       flake = false;
     };
 
-    rex = {
-      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
   };
 
   outputs =
