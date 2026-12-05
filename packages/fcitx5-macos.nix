@@ -14,9 +14,19 @@
 # not enough for macOS to load it as an input method.
 let
   source = sources.fcitx5-macos;
-  rimeNative = sources."fcitx5-rime-native".src;
-  rimeData = sources."fcitx5-rime-data".src;
+  rimeNative = sources."fcitx5-rime-native";
+  rimeData = sources."fcitx5-rime-data";
+
+  # Host app and Rime engine are released from two repositories whose versions
+  # are only meant to match; a silent mismatch ships a bundle that fails to
+  # load Rime at runtime, so reject it while evaluating.
+  versionsMatch = lib.all (artifact: artifact.version == source.version) [
+    rimeNative
+    rimeData
+  ];
 in
+assert lib.assertMsg versionsMatch
+  "fcitx5-macos: Fcitx5.app is ${source.version}, but the Rime artifacts are ${rimeNative.version} (native) and ${rimeData.version} (data)";
 stdenvNoCC.mkDerivation {
   pname = "fcitx5-macos";
   inherit (source) version src;
@@ -34,8 +44,8 @@ stdenvNoCC.mkDerivation {
 
     mkdir -p source rime-native rime-data
     tar xjf "$src" -C source
-    tar xjf ${rimeNative} -C rime-native
-    tar xjf ${rimeData} -C rime-data
+    tar xjf ${rimeNative.src} -C rime-native
+    tar xjf ${rimeData.src} -C rime-data
 
     app="$out/Applications/Fcitx5.app"
     mkdir -p "$out/Applications"

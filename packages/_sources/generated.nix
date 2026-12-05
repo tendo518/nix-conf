@@ -22,20 +22,20 @@
       sha256 = "sha256-OI5q+69g3z4emHGiW2sQWSCoK1asZtzUURd67HDgSwk=";
     };
   };
-  deskflow-amd64 = {
-    pname = "deskflow-amd64";
-    version = "1.27.0";
+  dsh-desktop-amd64 = {
+    pname = "dsh-desktop-amd64";
+    version = "2.0.24-next";
     src = fetchurl {
-      url = "https://github.com/deskflow/deskflow/releases/download/v1.27.0/deskflow-1.27.0-macos-x86_64.dmg";
-      sha256 = "sha256-iso8d6Gxa5o9a4o4Dl44oOar9tJBuzLc88+LZ6u/9dg=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-amd64.deb";
+      sha256 = "sha256-8G63f5uU2Ckp2XgT8IWuN/2snWqpOxCx9hWbfPNAD8I=";
     };
   };
-  deskflow-arm64 = {
-    pname = "deskflow-arm64";
-    version = "1.27.0";
+  dsh-desktop-arm64 = {
+    pname = "dsh-desktop-arm64";
+    version = "2.0.24-next";
     src = fetchurl {
-      url = "https://github.com/deskflow/deskflow/releases/download/v1.27.0/deskflow-1.27.0-macos-arm64.dmg";
-      sha256 = "sha256-3SHnnlZjFDlCFJBtMzjFBdM3r1NvxYDAIu4/rf+tDJc=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-arm64.deb";
+      sha256 = "sha256-OnA6zWDI1UYeZ/zoncbapabmj5sCuERgtz58QFgJ2aY=";
     };
   };
   fcitx5-macos = {
@@ -110,52 +110,28 @@
       sha256 = "sha256-gAGhSbRJDACP2sGYmLzpkC1RbEqmQSp+sPmjdEOxXGs=";
     };
   };
-  magpie-amd64 = {
-    pname = "magpie-amd64";
-    version = "0.1.5691";
-    src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-darwin-amd64.dmg";
-      sha256 = "sha256-00OO3mUOn5HOfz7rsTD5zwzukw+uJFzcMyJ/Z2x0ndU=";
-    };
-  };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.5691";
+    version = "0.1.4916";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-x9jOnmgAOWV0XSOgrv9MklKmx8AKXVfBrI8wUOApJM0=";
-    };
-  };
-  magpie-cli-amd64 = {
-    pname = "magpie-cli-amd64";
-    version = "0.1.5691";
-    src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-darwin-amd64";
-      sha256 = "sha256-2DfJFjfNUf3unv1hrKGBjJZ28ncvgN9KmfLwTBsNEqo=";
-    };
-  };
-  magpie-cli-arm64 = {
-    pname = "magpie-cli-arm64";
-    version = "0.1.5691";
-    src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-darwin-arm64";
-      sha256 = "sha256-N030RchMKuqhTIR5MaqH4387clgSoG1cYP0FYZy0i1U=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-CQXnL0NhJLcSrU1CGYY8JyS8f5Fl8QnAK305X5AXkHM=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.5691";
+    version = "0.1.4916";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-linux-amd64";
-      sha256 = "sha256-o/RFsmT+lV2l4+YlPevZOJVZUU+8Mwcwb9mf4GrcBp0=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-cli-linux-amd64";
+      sha256 = "sha256-wtGypNN2RC62mIMkzse1eWo3P9ZFB9KsHDC3QesxNzI=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.5691";
+    version = "0.1.4916";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-linux-arm64";
-      sha256 = "sha256-Mq/zBhDP4pGZmgQrrxCmnPqj56EuOu5+C34ETNsBU2g=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-cli-linux-arm64";
+      sha256 = "sha256-PFHd9z5nsnUiKsHCmVy4ikvp90DoziRAdzgOX04LXz4=";
     };
   };
   tailscale-standalone = {
@@ -168,7 +144,7 @@
   };
   tencent-meeting-amd64 = {
     pname = "tencent-meeting-amd64";
-    version = "3.49.4.405";
+    version = "99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405";
     src = fetchurl {
       url = "https://updatecdn.meeting.qq.com/cos/99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405.publish.x86_64.officialwebsite.dmg";
       sha256 = "sha256-S4aue6c1kzlQM+6x17gKejINtSOa1ApkcfWSBa7l2ao=";
@@ -176,7 +152,7 @@
   };
   tencent-meeting-arm64 = {
     pname = "tencent-meeting-arm64";
-    version = "3.49.4.405";
+    version = "41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405";
     src = fetchurl {
       url = "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg";
       sha256 = "sha256-jwenMH+XmHJx4wUk4JD+ZP0ARgaHvSKx5d/fy9P57rE=";
@@ -184,18 +160,10 @@
   };
   ticktick = {
     pname = "ticktick";
-    version = "8.2.60";
+    version = "8.2.60_927";
     src = fetchurl {
       url = "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg";
       sha256 = "sha256-hM0XmQbhLYn0WGyb8G5QMvFlt4Mv0C4W+H5BwnLvhlE=";
-    };
-  };
-  workbuddy-cn = {
-    pname = "workbuddy-cn";
-    version = "5.12.3.45538627";
-    src = fetchurl {
-      url = "https://download.codebuddy.cn/workbuddy/saas/darwin-arm64/WorkBuddy-darwin-arm64-5.12.3.45538627-ecf7b820.dmg";
-      sha256 = "sha256-JTei2iMVnp3m8CALKH1MYq+xxZUNd4PNPDgYTbj/TuY=";
     };
   };
   zotero = {

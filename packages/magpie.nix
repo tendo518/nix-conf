@@ -6,24 +6,25 @@
 }:
 
 let
-  appSource =
-    if stdenvNoCC.hostPlatform.isAarch64 then sources.magpie-arm64 else sources.magpie-amd64;
-  cliSource =
-    if stdenvNoCC.hostPlatform.isDarwin then
-      if stdenvNoCC.hostPlatform.isAarch64 then sources.magpie-cli-arm64 else sources.magpie-cli-amd64
-    else if stdenvNoCC.hostPlatform.isAarch64 then
-      sources.magpie-cli-linux-arm64
-    else
-      sources.magpie-cli-linux-amd64;
+  isDarwin = stdenvNoCC.hostPlatform.isDarwin;
+  isAarch64 = stdenvNoCC.hostPlatform.isAarch64;
+
+  # macOS ships one artifact: magpie.app, whose own binary *is* the `magpie`
+  # command (upstream's installer symlinks Contents/MacOS/magpie into
+  # ~/.local/bin), so the terminal build is not needed there.
+  appSource = sources.magpie-arm64;
+
+  # Linux only runs the terminal build here (the `magpie serve` user service);
+  # the GUI build is a different artifact and is not packaged.
+  cliSource = if isAarch64 then sources.magpie-cli-linux-arm64 else sources.magpie-cli-linux-amd64;
 
   commonMeta = {
     homepage = "https://usemagpie.ai";
     license = lib.licenses.mit;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
-in
-{
-  magpie = stdenvNoCC.mkDerivation {
+
+  app = stdenvNoCC.mkDerivation {
     pname = "magpie";
     inherit (appSource) version src;
 
@@ -53,20 +54,22 @@ in
       /usr/bin/codesign --force --deep --sign - "$app"
       /usr/bin/codesign --verify --deep --strict "$app"
 
+      # The app binary is also the CLI; link it the way the upstream installer
+      # does so `magpie serve`, `magpie update` work from a shell.
+      mkdir -p $out/bin
+      ln -s ../Applications/magpie.app/Contents/MacOS/magpie $out/bin/magpie
+
       runHook postInstall
     '';
 
     meta = commonMeta // {
-      description = "One place to pick every AI agent's model";
-      mainProgram = "magpie.app";
-      platforms = [
-        "aarch64-darwin"
-        "x86_64-darwin"
-      ];
+      description = "One place to pick every AI agent's model (app and CLI)";
+      mainProgram = "magpie";
+      platforms = [ "aarch64-darwin" ];
     };
   };
 
-  magpie-cli = stdenvNoCC.mkDerivation {
+  cli = stdenvNoCC.mkDerivation {
     pname = "magpie-cli";
     inherit (cliSource) version src;
 
@@ -86,11 +89,16 @@ in
       description = "Terminal build of Magpie for configuring AI agents";
       mainProgram = "magpie";
       platforms = [
-        "aarch64-darwin"
-        "x86_64-darwin"
         "aarch64-linux"
         "x86_64-linux"
       ];
     };
   };
+in
+{
+  magpie = app;
+
+  # On macOS the app bundle already provides the CLI, so both names resolve to
+  # the same derivation there.
+  magpie-cli = if isDarwin then app else cli;
 }

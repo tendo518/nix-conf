@@ -44,13 +44,6 @@ in
     else
       null;
 
-  # deskflow only available on darwin
-  deskflow =
-    if pkgs.stdenv.hostPlatform.isDarwin then
-      pkgs.callPackage ./deskflow.nix { inherit sources; }
-    else
-      null;
-
   # flclash only available on darwin
   flclash =
     if pkgs.stdenv.hostPlatform.isDarwin then
@@ -83,17 +76,17 @@ in
   magpie = if pkgs.stdenv.hostPlatform.isDarwin then magpiePackages.magpie else null;
   "magpie-cli" = magpiePackages.magpie-cli;
 
-  # workbuddy-cn: Tencent WorkBuddy, arm64-only DMG on darwin
-  workbuddy-cn =
-    if pkgs.stdenv.hostPlatform.isDarwin then
-      pkgs.callPackage ./workbuddy-cn.nix { inherit sources; }
-    else
-      null;
-
   # deepseek-harness: DeepSeek desktop client, arm64-only zip on darwin
   deepseek-harness =
     if pkgs.stdenv.hostPlatform.isDarwin then
       pkgs.callPackage ./deepseek-harness.nix { inherit sources; }
+    else
+      null;
+
+  # dsh-desktop: DeepSeek Harness desktop client, prebuilt deb on Linux
+  dsh-desktop =
+    if pkgs.stdenv.hostPlatform.isLinux then
+      pkgs.callPackage ./dsh-desktop { inherit sources; }
     else
       null;
 

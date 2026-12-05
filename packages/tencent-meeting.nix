@@ -8,10 +8,17 @@
 let
   isArm = stdenvNoCC.hostPlatform.isAarch64;
   source = if isArm then sources."tencent-meeting-arm64" else sources."tencent-meeting-amd64";
+
+  # nvfetcher passes "<content-hash>/TencentMeeting_0300000000_<version>" through
+  # `version`, because the CDN puts the hash in the directory and the version in
+  # the file name while `fetch.url` only interpolates one value. Show the real
+  # version here.
+  version = lib.last (lib.splitString "_" source.version);
 in
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation {
   pname = "tencent-meeting";
-  inherit (source) version src;
+  inherit version;
+  src = source.src;
 
   # Extract with 7zz like the nixpkgs wechat package: undmg (libdmg) silently
   # drops files from this DMG, and hdiutil+ditto copies get flagged as damaged

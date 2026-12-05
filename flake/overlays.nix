@@ -40,15 +40,6 @@ in
           prev.ticktick;
     };
 
-    # Deskflow overlay with macOS support (Pin version)
-    deskflow = final: prev: {
-      deskflow =
-        if prev.stdenv.hostPlatform.isDarwin then
-          final.callPackage ../packages/deskflow.nix { sources = sourcesFor final; }
-        else
-          prev.deskflow;
-    };
-
     # FlClash overlay with macOS support (Pin version)
     flclash =
       final: prev:
@@ -117,24 +108,24 @@ in
           prev.zotero;
     };
 
-    # Tencent WorkBuddy overlay with macOS (Apple Silicon) support (Pin version)
-    workbuddy-cn =
-      final: prev:
-      if prev.stdenv.hostPlatform.isDarwin then
-        {
-          workbuddy-cn = final.callPackage ../packages/workbuddy-cn.nix {
-            sources = sourcesFor final;
-          };
-        }
-      else
-        { };
-
     # DeepSeek Harness overlay with macOS (Apple Silicon) support (Pin version)
     deepseek-harness =
       final: prev:
       if prev.stdenv.hostPlatform.isDarwin then
         {
           deepseek-harness = final.callPackage ../packages/deepseek-harness.nix {
+            sources = sourcesFor final;
+          };
+        }
+      else
+        { };
+
+    # DSH Desktop overlay with Linux support (Pin version)
+    dsh-desktop =
+      final: prev:
+      if prev.stdenv.hostPlatform.isLinux then
+        {
+          dsh-desktop = final.callPackage ../packages/dsh-desktop {
             sources = sourcesFor final;
           };
         }

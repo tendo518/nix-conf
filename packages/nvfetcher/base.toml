@@ -3,21 +3,21 @@ src.github = "coteditor/CotEditor"
 fetch.url = "https://github.com/coteditor/CotEditor/releases/download/$ver/CotEditor_$ver.dmg"
 
 [deepseek-harness]
-# The desktop updater's stable-channel manifest on the same origin as the zip;
+# The desktop updater's stable-channel manifest, on the same origin as the zip;
 # GitHub tags run ahead of published artifacts, this feed does not.
 src.webpage = "https://download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml"
 src.regex = "version: ([0-9][0-9A-Za-z.+-]*)"
 fetch.url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-$ver-mac-arm64.zip"
 
-[deskflow-arm64]
-src.github = "deskflow/deskflow"
-src.prefix = "v"
-fetch.url = "https://github.com/deskflow/deskflow/releases/download/v$ver/deskflow-$ver-macos-arm64.dmg"
+# DSH Desktop retired its stable channel in favour of "next", and the release
+# asset name carries that channel; ask the product's version API instead.
+[dsh-desktop-amd64]
+src.cmd = 'curl -sSf -H X-DSH-Desktop-Channel:next https://www.dshdesktop.cn/api/desktop/version | jq -r .version'
+fetch.url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v$ver/DSH-NEXT-$ver-amd64.deb"
 
-[deskflow-amd64]
-src.github = "deskflow/deskflow"
-src.prefix = "v"
-fetch.url = "https://github.com/deskflow/deskflow/releases/download/v$ver/deskflow-$ver-macos-x86_64.dmg"
+[dsh-desktop-arm64]
+src.cmd = 'curl -sSf -H X-DSH-Desktop-Channel:next https://www.dshdesktop.cn/api/desktop/version | jq -r .version'
+fetch.url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v$ver/DSH-NEXT-$ver-arm64.deb"
 
 [fcitx5-macos]
 src.github = "fcitx/fcitx5-macos"
@@ -59,40 +59,55 @@ git.date_format = "%Y-%m-%d"
 src.github = "newmarcel/KeepingYouAwake"
 fetch.url = "https://github.com/newmarcel/KeepingYouAwake/releases/download/$ver/KeepingYouAwake-$ver.zip"
 
-[magpie-amd64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
-fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-darwin-amd64.dmg"
-
+# magpie tags every CI build (~100 a day), but it also publishes a Stable
+# channel: one version a week, the Monday 00:00 UTC pick of the newest release
+# that had been out for three days (see docs/reference.md, "Update channel").
+# `channels/stable.json` on the source repo is the pick the app itself follows;
+# `daily.json` would be one version a day. A release marked urgent lands in
+# Stable at once, so this moves without waiting for Monday.
+#
+# macOS needs only the app: its bundle binary is the `magpie` command too.
 [magpie-arm64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
+src.webpage = "https://raw.githubusercontent.com/yetone/magpie/channels/stable.json"
+src.regex = '"version":\s*"([0-9.]+)"'
 fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-darwin-arm64.dmg"
 
-[magpie-cli-amd64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
-fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-darwin-amd64"
-
-[magpie-cli-arm64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
-fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-darwin-arm64"
-
+# The Linux side runs the terminal build (`magpie serve`); no GUI here.
 [magpie-cli-linux-amd64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
+src.webpage = "https://raw.githubusercontent.com/yetone/magpie/channels/stable.json"
+src.regex = '"version":\s*"([0-9.]+)"'
 fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-linux-amd64"
 
 [magpie-cli-linux-arm64]
-src.github = "yetone/magpie-releases"
-src.prefix = "v"
+src.webpage = "https://raw.githubusercontent.com/yetone/magpie/channels/stable.json"
+src.regex = '"version":\s*"([0-9.]+)"'
 fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-linux-arm64"
 
 [tailscale-standalone]
 src.webpage = "https://pkgs.tailscale.com/stable/?mode=json&os=darwin"
 src.regex = '"MacZipsVersion":\s*"([0-9.]+)"'
 fetch.url = "https://pkgs.tailscale.com/stable/Tailscale-$ver-macos.pkg"
+
+[ticktick]
+# The macOS DMG embeds a build number the version alone does not carry
+# (TickTick_8.2.60_927.dmg); the Homebrew cask publishes both fields, so the
+# version is "<version>_<build>" and the URL follows from it.
+src.cmd = "curl -sSf https://formulae.brew.sh/api/cask/ticktick.json | jq -r '.version | split(\",\") | join(\"_\")'"
+fetch.url = "https://download.ticktick.app/download/mac/TickTick_$ver.dmg"
+
+# Tencent Meeting serves its macOS DMG from a per-build content hash directory,
+# so the URL needs two values that move independently: the hash (directory) and
+# the version (file name). nvfetcher substitutes only `$ver`, so `src.cmd` asks
+# the vendor's download-info feed (the one the Homebrew cask livecheck reads)
+# for both and prints them joined; packages/tencent-meeting.nix strips the
+# display version back out.
+[tencent-meeting-arm64]
+src.cmd = "curl -sSf 'https://meeting.tencent.com/web-service/query-download-info?q=%5B%7B%22package-type%22%3A%22app%22%2C%22channel%22%3A%220300000000%22%2C%22platform%22%3A%22mac%22%2C%22arch%22%3A%22arm64%22%7D%5D&nonce=1234567890123456' | jq -r '.\"info-list\"[0] | \"\\(.md5)/TencentMeeting_0300000000_\\(.version)\"'"
+fetch.url = "https://updatecdn.meeting.qq.com/cos/$ver.publish.arm64.officialwebsite.dmg"
+
+[tencent-meeting-amd64]
+src.cmd = "curl -sSf 'https://meeting.tencent.com/web-service/query-download-info?q=%5B%7B%22package-type%22%3A%22app%22%2C%22channel%22%3A%220300000000%22%2C%22platform%22%3A%22mac%22%2C%22arch%22%3A%22x86_64%22%7D%5D&nonce=1234567890123456' | jq -r '.\"info-list\"[0] | \"\\(.md5)/TencentMeeting_0300000000_\\(.version)\"'"
+fetch.url = "https://updatecdn.meeting.qq.com/cos/$ver.publish.x86_64.officialwebsite.dmg"
 
 [zotero]
 src.github_tag = "zotero/zotero"

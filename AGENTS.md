@@ -332,15 +332,17 @@ more platforms. Platform guards belong in `packages/default.nix` or in the
 package derivation itself. Source versions and hashes are managed by
 `nvfetcher`:
 
-- `packages/nvfetcher/base.toml` - static version and artifact source rules
-- `packages/nvfetcher/dynamic.py` - metadata adapters for vendor APIs whose URL
-  cannot be derived from the version alone
+- `packages/nvfetcher/base.toml` - version and artifact source rules
 - `packages/_sources/generated.nix` and `generated.json` - committed output
   from `nvfetcher`
-- `packages/<name>.nix` - the derivation, consuming `sources.<name>`
+- `packages/<name>.nix`, or `packages/<name>/default.nix` when the package
+  carries helper files (patches, scripts) - the derivation, consuming
+  `sources.<name>`
 
 1. Create `packages/<name>.nix` as a normal `callPackage`-compatible
-   derivation for the intended platform(s). It receives `sources` from the
+   derivation for the intended platform(s), or put it in
+   `packages/<name>/default.nix` and reference siblings with
+   `${./helper.sh}` when it needs extra files. It receives `sources` from the
    package set and normally consumes:
 
    ```nix
@@ -365,10 +367,26 @@ package derivation itself. Source versions and hashes are managed by
    fetch.url = "https://github.com/owner/repo/releases/download/$ver/example-$ver.zip"
    ```
 
-   If a vendor API returns a URL/token that cannot be derived from `$ver`, add
-   a dynamic entry in `packages/nvfetcher/dynamic.py`. It should emit an
-   `src.manual` version, an explicit `fetch.url`, and `fetch.force = true`;
-   `nvfetcher` still calculates and owns the hash.
+   Vendors whose version or URL cannot be described by `src.github`,
+   `src.webpage` or a `$ver` template use `src.cmd` in the same file:
+
+   ```toml
+   [example]
+   src.cmd = "curl -sSf https://example.com/api/latest | jq -r .version"
+   fetch.url = "https://example.com/download/$ver/example.zip"
+   ```
+
+   `fetch.url` interpolates `$ver` only. When the URL also depends on a value
+   that moves with every build (Tencent Meeting's CDN content-hash directory),
+   let `src.cmd` print that value joined with the version and split it again in
+   the derivation -- see `packages/tencent-meeting.nix`. `src.cmd` runs on the
+   updater (an Ubuntu runner), so stick to portable `sh`/`curl`/`jq`.
+
+   Prefer a slower channel when the vendor publishes one: magpie tags every CI
+   build but also keeps a weekly Stable pick in `channels/stable.json`, which is
+   read through `src.webpage` + `src.regex` and needs no special casing. Only a
+   package with no such feed at all should fall back to
+   `src.manual = "<version>"`, bumped by hand.
 
 3. Register the package in `packages/default.nix` and pass the generated
    sources. For a package that builds on all configured systems:
@@ -390,12 +408,13 @@ package derivation itself. Source versions and hashes are managed by
 4. Regenerate and stage the source files before evaluating:
 
    ```bash
-   python3 packages/nvfetcher/dynamic.py /tmp/nvfetcher.toml
+   printf '[keys]\ngithub = "%s"\n' "$(gh auth token)" > /tmp/nvchecker-key.toml
    nix run nixpkgs#nvfetcher -- \
-     --config /tmp/nvfetcher.toml \
+     --config packages/nvfetcher/base.toml \
      --build-dir packages/_sources \
+     --keyfile /tmp/nvchecker-key.toml \
      --retry 3
-   git add packages/_sources packages/nvfetcher packages/<name>.nix
+   git add packages/_sources packages/nvfetcher packages/<name>.nix  # or packages/<name>/
    ```
 
 5. Verify locally on a system that matches the package's platform:

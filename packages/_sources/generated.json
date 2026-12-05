@@ -29,35 +29,35 @@
         },
         "version": "0.2.2-rc.5"
     },
-    "deskflow-amd64": {
+    "dsh-desktop-amd64": {
         "cargoLock": null,
         "date": null,
         "extract": null,
-        "name": "deskflow-amd64",
+        "name": "dsh-desktop-amd64",
         "passthru": null,
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-iso8d6Gxa5o9a4o4Dl44oOar9tJBuzLc88+LZ6u/9dg=",
+            "sha256": "sha256-8G63f5uU2Ckp2XgT8IWuN/2snWqpOxCx9hWbfPNAD8I=",
             "type": "url",
-            "url": "https://github.com/deskflow/deskflow/releases/download/v1.27.0/deskflow-1.27.0-macos-x86_64.dmg"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-amd64.deb"
         },
-        "version": "1.27.0"
+        "version": "2.0.24-next"
     },
-    "deskflow-arm64": {
+    "dsh-desktop-arm64": {
         "cargoLock": null,
         "date": null,
         "extract": null,
-        "name": "deskflow-arm64",
+        "name": "dsh-desktop-arm64",
         "passthru": null,
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-3SHnnlZjFDlCFJBtMzjFBdM3r1NvxYDAIu4/rf+tDJc=",
+            "sha256": "sha256-OnA6zWDI1UYeZ/zoncbapabmj5sCuERgtz58QFgJ2aY=",
             "type": "url",
-            "url": "https://github.com/deskflow/deskflow/releases/download/v1.27.0/deskflow-1.27.0-macos-arm64.dmg"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-arm64.deb"
         },
-        "version": "1.27.0"
+        "version": "2.0.24-next"
     },
     "fcitx5-macos": {
         "cargoLock": null,
@@ -191,21 +191,6 @@
         },
         "version": "1.6.8"
     },
-    "magpie-amd64": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "magpie-amd64",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-00OO3mUOn5HOfz7rsTD5zwzukw+uJFzcMyJ/Z2x0ndU=",
-            "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-darwin-amd64.dmg"
-        },
-        "version": "0.1.5691"
-    },
     "magpie-arm64": {
         "cargoLock": null,
         "date": null,
@@ -215,41 +200,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-x9jOnmgAOWV0XSOgrv9MklKmx8AKXVfBrI8wUOApJM0=",
+            "sha256": "sha256-CQXnL0NhJLcSrU1CGYY8JyS8f5Fl8QnAK305X5AXkHM=",
             "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-darwin-arm64.dmg"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-darwin-arm64.dmg"
         },
-        "version": "0.1.5691"
-    },
-    "magpie-cli-amd64": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "magpie-cli-amd64",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-2DfJFjfNUf3unv1hrKGBjJZ28ncvgN9KmfLwTBsNEqo=",
-            "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-darwin-amd64"
-        },
-        "version": "0.1.5691"
-    },
-    "magpie-cli-arm64": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "magpie-cli-arm64",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-N030RchMKuqhTIR5MaqH4387clgSoG1cYP0FYZy0i1U=",
-            "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-darwin-arm64"
-        },
-        "version": "0.1.5691"
+        "version": "0.1.4916"
     },
     "magpie-cli-linux-amd64": {
         "cargoLock": null,
@@ -260,11 +215,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-o/RFsmT+lV2l4+YlPevZOJVZUU+8Mwcwb9mf4GrcBp0=",
+            "sha256": "sha256-wtGypNN2RC62mIMkzse1eWo3P9ZFB9KsHDC3QesxNzI=",
             "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-linux-amd64"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-cli-linux-amd64"
         },
-        "version": "0.1.5691"
+        "version": "0.1.4916"
     },
     "magpie-cli-linux-arm64": {
         "cargoLock": null,
@@ -275,11 +230,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Mq/zBhDP4pGZmgQrrxCmnPqj56EuOu5+C34ETNsBU2g=",
+            "sha256": "sha256-PFHd9z5nsnUiKsHCmVy4ikvp90DoziRAdzgOX04LXz4=",
             "type": "url",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.5691/magpie-cli-linux-arm64"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.4916/magpie-cli-linux-arm64"
         },
-        "version": "0.1.5691"
+        "version": "0.1.4916"
     },
     "tailscale-standalone": {
         "cargoLock": null,
@@ -309,7 +264,7 @@
             "type": "url",
             "url": "https://updatecdn.meeting.qq.com/cos/99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405.publish.x86_64.officialwebsite.dmg"
         },
-        "version": "3.49.4.405"
+        "version": "99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405"
     },
     "tencent-meeting-arm64": {
         "cargoLock": null,
@@ -324,7 +279,7 @@
             "type": "url",
             "url": "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg"
         },
-        "version": "3.49.4.405"
+        "version": "41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405"
     },
     "ticktick": {
         "cargoLock": null,
@@ -339,22 +294,7 @@
             "type": "url",
             "url": "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg"
         },
-        "version": "8.2.60"
-    },
-    "workbuddy-cn": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "workbuddy-cn",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "name": null,
-            "sha256": "sha256-JTei2iMVnp3m8CALKH1MYq+xxZUNd4PNPDgYTbj/TuY=",
-            "type": "url",
-            "url": "https://download.codebuddy.cn/workbuddy/saas/darwin-arm64/WorkBuddy-darwin-arm64-5.12.3.45538627-ecf7b820.dmg"
-        },
-        "version": "5.12.3.45538627"
+        "version": "8.2.60_927"
     },
     "zotero": {
         "cargoLock": null,

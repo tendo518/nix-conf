@@ -55,6 +55,7 @@
         chromium
         llm-agents.herdr-app # desktop GUI, backed by herdr-core
         llm-agents.chatgpt
+        dsh-desktop # DSH NEXT desktop client, shares ~/.dsh with the CLI
 
         darktable
         imagemagick

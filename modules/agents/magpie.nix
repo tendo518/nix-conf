@@ -1,12 +1,13 @@
 {
   flake.modules.home."agents/magpie" =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
+      # On macOS pkgs.magpie-cli *is* the app bundle (its binary is the CLI
+      # too), so one name covers both platforms.
       home.packages = [
         pkgs.magpie-cli
         pkgs.bun
-      ]
-      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.magpie ];
+      ];
     };
 
   flake.modules.homeNixOS."agents/magpie" =

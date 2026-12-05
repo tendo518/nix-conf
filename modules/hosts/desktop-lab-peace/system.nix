@@ -9,6 +9,7 @@
         # Office & Productivity
         obsidian
         llm-agents.herdr-app # desktop GUI, backed by herdr-core
+        dsh-desktop # DSH NEXT desktop client, shares ~/.dsh with the CLI
         # yt-dlp  # upstream deno build fail
         qq
         deskflow

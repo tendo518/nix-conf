@@ -21,10 +21,33 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Delete branches from closed pull requests
+      # The update pull request lives on the fixed `chore/update-packages`
+      # branch, so every `chore/update-packages-<run id>` branch is left over
+      # from the per-run branches this workflow used to push. Close their pull
+      # requests first, then drop the branches below.
+      - name: Close superseded update pull requests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --limit 1000 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("chore/update-packages-")) | .number' |
+            while IFS= read -r number; do
+              gh pr close "$number" \
+                --repo "$GITHUB_REPOSITORY" \
+                --delete-branch \
+                --comment "Superseded: the workflow keeps a single \`chore/update-packages\` branch."
+            done
+
+      - name: Delete stale update branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Dependabot keeps its own branches; only drop them once their pull
+          # request is merged or closed.
           closed_branches="$(gh pr list \
             --repo "$GITHUB_REPOSITORY" \
             --state all \
@@ -35,13 +58,14 @@ jobs:
           gh api --paginate "repos/$GITHUB_REPOSITORY/branches" --jq '.[].name' |
             while IFS= read -r branch; do
               case "$branch" in
-                chore/update-packages-* | dependabot/nix/*) ;;
+                chore/update-packages-*) ;;
+                dependabot/nix/*)
+                  printf '%s\n' "$closed_branches" | grep -Fxq "$branch" || continue
+                  ;;
                 *) continue ;;
               esac
 
-              if printf '%s\n' "$closed_branches" | grep -Fxq "$branch"; then
-                gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch"
-              fi
+              gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch"
             done
 
       - name: Check out repository
@@ -57,13 +81,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 packages/nvfetcher/dynamic.py "$RUNNER_TEMP/nvfetcher.toml"
-
           printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" \
             > "$RUNNER_TEMP/nvchecker-key.toml"
 
           nix run nixpkgs#nvfetcher -- \
-            --config "$RUNNER_TEMP/nvfetcher.toml" \
+            --config packages/nvfetcher/base.toml \
             --build-dir packages/_sources \
             --keyfile "$RUNNER_TEMP/nvchecker-key.toml" \
             --retry 3 \
@@ -78,7 +100,7 @@ jobs:
         with:
           token: ${{ github.token }}
           commit-message: "chore(packages): update pinned packages"
-          branch: chore/update-packages-${{ github.run_id }}
+          branch: chore/update-packages
           delete-branch: true
           title: "chore(packages): update pinned packages"
           body: |
