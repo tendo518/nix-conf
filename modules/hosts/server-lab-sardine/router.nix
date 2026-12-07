@@ -4,7 +4,7 @@
 # Interface names are pinned to the onboard NIC MACs so WAN/LAN never swap.
 # Networking is managed by systemd-networkd.
 _: {
-  flake.modules.nixos."hosts/server-lab-sardine/router" = _: {
+  flake.modules.nixos."hosts/server-lab-sardine/router" = { pkgs, ... }: {
     networking.useNetworkd = true;
     networking.dhcpcd.enable = false;
     networking.useDHCP = false;
@@ -38,11 +38,26 @@ _: {
       };
       "20-lan0" = {
         matchConfig.Name = "lan0";
-        address = [ "192.168.11.1/24" ];
+        address = [
+          "192.168.11.1/24"
+          "fd00:11:22:33::1/64"
+        ];
         networkConfig = {
           ConfigureWithoutCarrier = true;
           LinkLocalAddressing = "ipv6";
+          IPv6SendRA = "yes";
+          IPv6Forwarding = "yes";
         };
+        ipv6SendRAConfig = {
+          RouterLifetimeSec = 1800;
+        };
+        ipv6Prefixes = [
+          {
+            Prefix = "fd00:11:22:33::/64";
+            AddressAutoconfiguration = true;
+            OnLink = true;
+          }
+        ];
       };
     };
 
@@ -62,6 +77,38 @@ _: {
       enable = true;
       externalInterface = "wan0";
       internalInterfaces = [ "lan0" ];
+    };
+
+    # The campus routes only the single IPv6 /128 assigned to wan0. Give the
+    # LAN a ULA and masquerade it onto that /128 so IPv6 clients do not need a
+    # delegated prefix. Tailscale discovers the /128 through IPv6 STUN and
+    # peers reach it directly; this NAT66 mapping forwards the traffic to the
+    # LAN host.
+    systemd.services.ipv6-nat66 = {
+      description = "NAT66 for the lab LAN";
+      wantedBy = [ "multi-user.target" ];
+      after = [
+        "network-online.target"
+        "firewall.service"
+      ];
+      wants = [ "network-online.target" ];
+      partOf = [ "firewall.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      path = [
+        pkgs.iproute2
+        pkgs.iptables
+      ];
+      script = ''
+        ip -6 addr replace 2001:da8:201d:1107::eeea/128 dev wan0 || true
+        ip6tables -t nat -C POSTROUTING -s fd00:11:22:33::/64 -o wan0 -j MASQUERADE 2>/dev/null ||
+          ip6tables -t nat -A POSTROUTING -s fd00:11:22:33::/64 -o wan0 -j MASQUERADE
+      '';
+      preStop = ''
+        ip6tables -t nat -D POSTROUTING -s fd00:11:22:33::/64 -o wan0 -j MASQUERADE 2>/dev/null || true
+      '';
     };
 
     # Advertise the LAN and lab subnets through Tailscale and act as the
