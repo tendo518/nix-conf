@@ -12,7 +12,7 @@ Magpie inject the selected provider/model into the Agent:
 - Claude Desktop: package only
 - Pi: `~/.pi/agent/settings.json`
 - OMP: `~/.omp/agent/config.yml`
-- DeepSeek Harness: package only
+- DeepSeek Harness: `~/.dsh/cordis.patch.yml` (darwin-only minimal-preset PTY bash fix)
 - Reasonix: `~/.reasonix/config.toml`
 
 Provider-specific files such as Pi `models.json`, OMP `models.yml`, Magpie

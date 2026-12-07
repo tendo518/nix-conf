@@ -1,0 +1,9 @@
+{
+  "name": "dsh-pty-bash-fix",
+  "version": "0.1.0",
+  "description": "Substitute the stock macOS /bin/bash PTY interpreter with a modern bash (deepseek-harness #3391 / #3522, node-pty#833)",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT"
+}
