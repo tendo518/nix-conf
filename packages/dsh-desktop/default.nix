@@ -15,6 +15,7 @@
   expat,
   gdk-pixbuf,
   glib,
+  gsettings-desktop-schemas,
   gtk3,
   libdrm,
   libgbm,
@@ -66,6 +67,7 @@ stdenv.mkDerivation {
     expat
     gdk-pixbuf
     glib
+    gsettings-desktop-schemas
     gtk3
     libdrm
     libgbm
@@ -127,7 +129,17 @@ stdenv.mkDerivation {
     substituteInPlace $out/share/applications/dsh-desktop-next.desktop \
       --replace-fail '"/opt/DSH NEXT/dsh-desktop-next"' "$out/bin/dsh-desktop"
 
-    makeWrapper "$out/libexec/dsh-desktop/dsh-desktop-next" $out/bin/dsh-desktop
+    # Chromium derives its "ui scale" from GTK/Xft DPI when GTK settings cannot
+    # be loaded, and then multiplies it by the Wayland output scale. On a
+    # fractional-scaled KDE output (e.g. 1.75) that yields 1.75^2 and the whole
+    # window -- text included -- opens 1.75x too large. GTK only loads its
+    # settings when the GSettings schemas are on XDG_DATA_DIRS; sessions that
+    # launch the app directly (KRunner, dock) do not provide that entry, while
+    # terminals started from a wrapped GTK app usually do. Appending the
+    # schemas here keeps Electron's ui scale at 1 on every launch path.
+    makeWrapper "$out/libexec/dsh-desktop/dsh-desktop-next" $out/bin/dsh-desktop \
+      --suffix XDG_DATA_DIRS : \
+      "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
 
     # Electron draws a native menu bar on the main window; hide it the way other
     # Electron apps do (menu installed, bar auto-hidden, Alt reveals it).
