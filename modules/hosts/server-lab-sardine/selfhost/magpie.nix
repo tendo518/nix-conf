@@ -17,15 +17,6 @@ _: {
         mode = "0400";
       };
 
-      # Kept for the seat/API provisioning helpers; the daemon itself reads
-      # provider configuration from its state directory.
-      age.secrets.magpie-qwen-team-keys = {
-        file = ../../../../secrets/magpie-qwen-team-keys.age;
-        owner = "root";
-        group = "root";
-        mode = "0400";
-      };
-
       users.groups.magpie.gid = 988;
       users.users.magpie = {
         isSystemUser = true;
