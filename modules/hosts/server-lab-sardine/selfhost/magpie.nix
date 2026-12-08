@@ -1,22 +1,19 @@
 # Magpie model gateway and web console, restored from the previous server
 # generation. The service keeps its existing state under /var/lib/magpie, so
 # gateway keys and provider configuration survive a switch.
+#
+# The web console's sign-in key is not managed by agenix: it lives in
+# /var/lib/magpie/web-key.env (`MAGPIE_WEB_KEY=<key>`, root-only) so the console
+# link stays the same across restarts. Without that file magpie mints a new key
+# on every start and the link changes.
 _: {
   flake.modules.nixos."hosts/server-lab-sardine/selfhost/magpie" =
     {
-      config,
       lib,
       pkgs,
       ...
     }:
     {
-      age.secrets.magpie-web-key = {
-        file = ../../../../secrets/magpie-web-key.age;
-        owner = "root";
-        group = "root";
-        mode = "0400";
-      };
-
       users.groups.magpie.gid = 988;
       users.users.magpie = {
         isSystemUser = true;
@@ -52,7 +49,9 @@ _: {
           Group = "magpie";
           StateDirectory = "magpie";
           CacheDirectory = "magpie";
-          EnvironmentFile = config.age.secrets.magpie-web-key.path;
+          # Optional (`-`), so losing the file only costs a fresh console key
+          # instead of taking the gateway down with it.
+          EnvironmentFile = "-/var/lib/magpie/web-key.env";
           ExecStart = "${lib.getExe pkgs.magpie-cli} serve --web=0.0.0.0:3430";
           Restart = "on-failure";
           RestartSec = 5;

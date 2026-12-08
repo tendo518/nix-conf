@@ -23,5 +23,4 @@ in
   "root-password.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "github-nix-token.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "ssh-hosts.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
-  "magpie-web-key.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
 }
