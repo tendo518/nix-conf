@@ -80,27 +80,27 @@
   };
   gwfox = {
     pname = "gwfox";
-    version = "0ef0b9dab68b06666ffa38f0d27f1a4b0eb0dc49";
+    version = "312abf3f1fa61a0e941687d9895abc5bc1e14b23";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "gwfox";
-      rev = "0ef0b9dab68b06666ffa38f0d27f1a4b0eb0dc49";
+      rev = "312abf3f1fa61a0e941687d9895abc5bc1e14b23";
       fetchSubmodules = false;
-      sha256 = "sha256-zSXb9KZxvZEq7R7Hil084Zivgi7JDYXaBIkvCNwwdbY=";
+      sha256 = "sha256-44sf7bj9y5OL+E0F19Dm9Jub1W0rwEDtCqekUFEqHMQ=";
     };
-    date = "2026-12-02";
+    date = "2026-12-08";
   };
   gwfox-t = {
     pname = "gwfox-t";
-    version = "8753b259563ee63f6d98a5bcba3503b559a80bb5";
+    version = "be5469c09579865a1124b6da80e95b0f3d249ad9";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "GWfox-T";
-      rev = "8753b259563ee63f6d98a5bcba3503b559a80bb5";
+      rev = "be5469c09579865a1124b6da80e95b0f3d249ad9";
       fetchSubmodules = false;
-      sha256 = "sha256-/VxI8JAgAUQJh9ykgwzkxrMPKy0fk0IujTHLnaRQCOc=";
+      sha256 = "sha256-wAvO8xiy8/VFfL99HpbJCNldVQdMkaOSDoWtSkScezU=";
     };
-    date = "2026-12-02";
+    date = "2026-12-08";
   };
   keepingyouawake = {
     pname = "keepingyouawake";
@@ -160,10 +160,10 @@
   };
   ticktick = {
     pname = "ticktick";
-    version = "8.2.60_927";
+    version = "8.2.70_929";
     src = fetchurl {
-      url = "https://download.ticktick.app/download/mac/TickTick_8.2.60_927.dmg";
-      sha256 = "sha256-hM0XmQbhLYn0WGyb8G5QMvFlt4Mv0C4W+H5BwnLvhlE=";
+      url = "https://download.ticktick.app/download/mac/TickTick_8.2.70_929.dmg";
+      sha256 = "sha256-t/IyjzdVtqGf6rJJ//HSbaC/lzBoUOocUk6YAE7X7N4=";
     };
   };
   zotero = {
