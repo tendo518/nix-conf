@@ -18,6 +18,7 @@
         calibre
         zathura
         moonlight-qt
+        openlogi
 
         blender
         # Development & Browsing
