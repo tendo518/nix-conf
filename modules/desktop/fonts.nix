@@ -30,7 +30,7 @@ let
       # monospace fonts; Sarasa and Nerd Fonts provide Chinese and symbols
       # iosevka-slab
       # iosevka-term
-      intel-one-mono
+      lilex
       victor-mono
       fira-code
       jetbrains-mono
@@ -59,7 +59,7 @@ in
             "Noto Color Emoji"
           ];
           monospace = [
-            "Intel One Mono"
+            "Lilex"
             "Symbols Nerd Font"
             "Sarasa Mono SC"
             "Noto Color Emoji"
