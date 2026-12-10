@@ -8,10 +8,10 @@
 {
   coteditor = {
     pname = "coteditor";
-    version = "7.2.0";
+    version = "7.2.1";
     src = fetchurl {
-      url = "https://github.com/coteditor/CotEditor/releases/download/7.2.0/CotEditor_7.2.0.dmg";
-      sha256 = "sha256-ffaXwhCOVcFDG29FYxKOH8tDbuVqcVbfnChGpXPUKic=";
+      url = "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg";
+      sha256 = "sha256-ZmXmcPqrpcJGzmAyQPZdUFN7RbGEFUvZxkC97fE4Ka4=";
     };
   };
   deepseek-harness = {
