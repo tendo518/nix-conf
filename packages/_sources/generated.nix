@@ -134,6 +134,30 @@
       sha256 = "sha256-qlFH9r/yeMJNHDIRAFVTqFsQgVJoPoyUh3e12K8DEZM=";
     };
   };
+  openlogi-linux-amd64 = {
+    pname = "openlogi-linux-amd64";
+    version = "0.9.0";
+    src = fetchurl {
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb";
+      sha256 = "sha256-pT1IW6Jdsdxxw9Sfgu7gzpuotEnwWlDxEIlbMQ7yzvs=";
+    };
+  };
+  openlogi-linux-arm64 = {
+    pname = "openlogi-linux-arm64";
+    version = "0.9.0";
+    src = fetchurl {
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-arm64.deb";
+      sha256 = "sha256-XMaPAmvPd5HcRZOZISAXsXacO15oH5ZWGmRQ2fIXJIw=";
+    };
+  };
+  openlogi-macos-arm64 = {
+    pname = "openlogi-macos-arm64";
+    version = "0.9.0";
+    src = fetchurl {
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg";
+      sha256 = "sha256-MItnbZS+SMilX0lTzYFpmUXQ2HQNoGiB2Yap8omDcBI=";
+    };
+  };
   tailscale-standalone = {
     pname = "tailscale-standalone";
     version = "1.106.4";

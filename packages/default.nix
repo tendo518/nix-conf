@@ -90,6 +90,18 @@ in
     else
       null;
 
+  openlogi =
+    if
+      builtins.elem pkgs.stdenv.hostPlatform.system [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ]
+    then
+      pkgs.callPackage ./openlogi.nix { inherit sources; }
+    else
+      null;
+
   # coteditor: text editor DMG on darwin
   coteditor =
     if pkgs.stdenv.hostPlatform.isDarwin then

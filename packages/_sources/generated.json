@@ -236,6 +236,51 @@
         },
         "version": "0.1.5560"
     },
+    "openlogi-linux-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-linux-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-pT1IW6Jdsdxxw9Sfgu7gzpuotEnwWlDxEIlbMQ7yzvs=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb"
+        },
+        "version": "0.9.0"
+    },
+    "openlogi-linux-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-linux-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-XMaPAmvPd5HcRZOZISAXsXacO15oH5ZWGmRQ2fIXJIw=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-arm64.deb"
+        },
+        "version": "0.9.0"
+    },
+    "openlogi-macos-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-macos-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-MItnbZS+SMilX0lTzYFpmUXQ2HQNoGiB2Yap8omDcBI=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg"
+        },
+        "version": "0.9.0"
+    },
     "tailscale-standalone": {
         "cargoLock": null,
         "date": null,

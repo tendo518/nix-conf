@@ -83,6 +83,21 @@ src.webpage = "https://raw.githubusercontent.com/yetone/magpie/channels/stable.j
 src.regex = '"version":\s*"([0-9.]+)"'
 fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-linux-arm64"
 
+[openlogi-linux-amd64]
+src.github = "AprilNEA/OpenLogi"
+src.prefix = "v"
+fetch.url = "https://github.com/AprilNEA/OpenLogi/releases/download/v$ver/openlogi-v$ver-linux-amd64.deb"
+
+[openlogi-linux-arm64]
+src.github = "AprilNEA/OpenLogi"
+src.prefix = "v"
+fetch.url = "https://github.com/AprilNEA/OpenLogi/releases/download/v$ver/openlogi-v$ver-linux-arm64.deb"
+
+[openlogi-macos-arm64]
+src.github = "AprilNEA/OpenLogi"
+src.prefix = "v"
+fetch.url = "https://github.com/AprilNEA/OpenLogi/releases/download/v$ver/OpenLogi-v$ver-macos-arm64.dmg"
+
 [tailscale-standalone]
 src.webpage = "https://pkgs.tailscale.com/stable/?mode=json&os=darwin"
 src.regex = '"MacZipsVersion":\s*"([0-9.]+)"'

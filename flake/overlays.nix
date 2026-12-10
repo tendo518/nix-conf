@@ -132,6 +132,19 @@ in
       else
         { };
 
+    # OpenLogi official binaries on macOS and Linux.
+    openlogi =
+      final: prev:
+      prev.lib.optionalAttrs
+        (builtins.elem prev.stdenv.hostPlatform.system [
+          "aarch64-darwin"
+          "aarch64-linux"
+          "x86_64-linux"
+        ])
+        {
+          openlogi = final.callPackage ../packages/openlogi.nix { sources = sourcesFor final; };
+        };
+
     # LLM agents overlay (claude-code, opencode, gemini-cli, etc.)
     # https://github.com/numtide/llm-agents.nix
     llm-agents = final: _prev: {
