@@ -184,10 +184,10 @@
   };
   ticktick = {
     pname = "ticktick";
-    version = "8.2.70_929";
+    version = "8.2.70_930";
     src = fetchurl {
-      url = "https://download.ticktick.app/download/mac/TickTick_8.2.70_929.dmg";
-      sha256 = "sha256-t/IyjzdVtqGf6rJJ//HSbaC/lzBoUOocUk6YAE7X7N4=";
+      url = "https://download.ticktick.app/download/mac/TickTick_8.2.70_930.dmg";
+      sha256 = "sha256-+wOQPHxpHZrCd7iPtvat5sc+d8ULdtlofyPuAFcS7AM=";
     };
   };
   zotero = {
