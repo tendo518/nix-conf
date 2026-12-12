@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-8G63f5uU2Ckp2XgT8IWuN/2snWqpOxCx9hWbfPNAD8I=",
+            "sha256": "sha256-cx64dJjc6VB0s7udGsihhmD58YSuc5DxiFmJW/ZhDZY=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-amd64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-amd64.deb"
         },
-        "version": "2.0.24-next"
+        "version": "2.0.25-next"
     },
     "dsh-desktop-arm64": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-OnA6zWDI1UYeZ/zoncbapabmj5sCuERgtz58QFgJ2aY=",
+            "sha256": "sha256-vcUZ6Rl1cpuum+FOPl+tebcNAU+nCjtuHTSSGPrYgzY=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-arm64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-arm64.deb"
         },
-        "version": "2.0.24-next"
+        "version": "2.0.25-next"
     },
     "fcitx5-macos": {
         "cargoLock": null,
@@ -290,11 +290,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-Doq27ioArDJj47j9SqTjf6wt2g6/SYm2nj2vLhZRjBI=",
+            "sha256": "sha256-afC8KPFSFbi0i4QGaDxpCYBiTvBOfdZlwVDSzYvX1bo=",
             "type": "url",
-            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.4-macos.pkg"
+            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg"
         },
-        "version": "1.106.4"
+        "version": "1.106.5"
     },
     "tencent-meeting-amd64": {
         "cargoLock": null,

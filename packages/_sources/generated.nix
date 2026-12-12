@@ -24,18 +24,18 @@
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.24-next";
+    version = "2.0.25-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-amd64.deb";
-      sha256 = "sha256-8G63f5uU2Ckp2XgT8IWuN/2snWqpOxCx9hWbfPNAD8I=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-amd64.deb";
+      sha256 = "sha256-cx64dJjc6VB0s7udGsihhmD58YSuc5DxiFmJW/ZhDZY=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.24-next";
+    version = "2.0.25-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-arm64.deb";
-      sha256 = "sha256-OnA6zWDI1UYeZ/zoncbapabmj5sCuERgtz58QFgJ2aY=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-arm64.deb";
+      sha256 = "sha256-vcUZ6Rl1cpuum+FOPl+tebcNAU+nCjtuHTSSGPrYgzY=";
     };
   };
   fcitx5-macos = {
@@ -160,10 +160,10 @@
   };
   tailscale-standalone = {
     pname = "tailscale-standalone";
-    version = "1.106.4";
+    version = "1.106.5";
     src = fetchurl {
-      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.4-macos.pkg";
-      sha256 = "sha256-Doq27ioArDJj47j9SqTjf6wt2g6/SYm2nj2vLhZRjBI=";
+      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg";
+      sha256 = "sha256-afC8KPFSFbi0i4QGaDxpCYBiTvBOfdZlwVDSzYvX1bo=";
     };
   };
   tencent-meeting-amd64 = {
