@@ -16,26 +16,26 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.2.2-rc.5";
+    version = "0.3.0-rc.1";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.2.2-rc.5-mac-arm64.zip";
-      sha256 = "sha256-OI5q+69g3z4emHGiW2sQWSCoK1asZtzUURd67HDgSwk=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip";
+      sha256 = "sha256-5gzJfJv2SZrGMMmOUKlrREDp+mCW2/NuQZijQ3bSzUM=";
     };
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.25-next";
+    version = "2.0.27-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-amd64.deb";
-      sha256 = "sha256-cx64dJjc6VB0s7udGsihhmD58YSuc5DxiFmJW/ZhDZY=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-amd64.deb";
+      sha256 = "sha256-jFRkl4HpObvEcLq0907lZZ6kk5Hxctwn3Ag2v1f7uyg=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.25-next";
+    version = "2.0.27-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-arm64.deb";
-      sha256 = "sha256-vcUZ6Rl1cpuum+FOPl+tebcNAU+nCjtuHTSSGPrYgzY=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-arm64.deb";
+      sha256 = "sha256-OlkL7+3cMXDhfnaCTCppt11lSSY8TaQaTkUvUFFvC4s=";
     };
   };
   fcitx5-macos = {
