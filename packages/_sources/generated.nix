@@ -112,26 +112,26 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.5560";
+    version = "0.1.6157";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5560/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-7mLFJJQgbuuV52kcCcSqVA6WQfF0kBO2z2D/TGpQZ/c=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-bTSry1ZQzJ9NFLvgqYsxeUynVpb0wF7JhZJpQIU3JDk=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.5560";
+    version = "0.1.6157";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5560/magpie-cli-linux-amd64";
-      sha256 = "sha256-El/7i9wz7HW6zu3SQNXoLdbSr8OHuJVYvhk1Ynctgl4=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-amd64";
+      sha256 = "sha256-m+q+ZI3l10O+xPlVcq/RX869fGjjTiwNbNaahg+gLhE=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.5560";
+    version = "0.1.6157";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.5560/magpie-cli-linux-arm64";
-      sha256 = "sha256-qlFH9r/yeMJNHDIRAFVTqFsQgVJoPoyUh3e12K8DEZM=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-arm64";
+      sha256 = "sha256-ieNGItnj14ytaAz0vTXaiBYhueLTwS5ykIoVXT5OVsM=";
     };
   };
   openlogi-linux-amd64 = {
@@ -168,18 +168,18 @@
   };
   tencent-meeting-amd64 = {
     pname = "tencent-meeting-amd64";
-    version = "99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405";
+    version = "b290fe4ddc0fee50c5b235ed79e73dbb/TencentMeeting_0300000000_3.50.0.440";
     src = fetchurl {
-      url = "https://updatecdn.meeting.qq.com/cos/99522126eec9081334bc3cca34788c46/TencentMeeting_0300000000_3.49.4.405.publish.x86_64.officialwebsite.dmg";
-      sha256 = "sha256-S4aue6c1kzlQM+6x17gKejINtSOa1ApkcfWSBa7l2ao=";
+      url = "https://updatecdn.meeting.qq.com/cos/b290fe4ddc0fee50c5b235ed79e73dbb/TencentMeeting_0300000000_3.50.0.440.publish.x86_64.officialwebsite.dmg";
+      sha256 = "sha256-oy9xbmX4wDc6rH4VWT9B5RiI30iTbRXotStx9zKdEYM=";
     };
   };
   tencent-meeting-arm64 = {
     pname = "tencent-meeting-arm64";
-    version = "41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405";
+    version = "56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440";
     src = fetchurl {
-      url = "https://updatecdn.meeting.qq.com/cos/41413ccd4ad522415222033c11034d22/TencentMeeting_0300000000_3.49.4.405.publish.arm64.officialwebsite.dmg";
-      sha256 = "sha256-jwenMH+XmHJx4wUk4JD+ZP0ARgaHvSKx5d/fy9P57rE=";
+      url = "https://updatecdn.meeting.qq.com/cos/56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440.publish.arm64.officialwebsite.dmg";
+      sha256 = "sha256-AtbwX7jn7phA+sErAdPkqF3dB9B87dZhGTTKtixJQ4o=";
     };
   };
   ticktick = {
