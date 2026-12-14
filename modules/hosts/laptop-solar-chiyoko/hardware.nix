@@ -57,6 +57,8 @@
         };
       };
 
+      services.btrfs.autoScrub.enable = true;
+
       # in case of boot failure for dtb
       boot.loader.systemd-boot.edk2-uefi-shell.enable = true;
     };

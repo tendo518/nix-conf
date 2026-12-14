@@ -3,7 +3,6 @@
 _:
 let
   wifiMac = "98:d6:a5:99:05:a7";
-  bluetoothMac = "D0:10:28:00:75:95";
 in
 {
   flake.modules.nixos."hardware/lenovo-x13s" =
@@ -89,10 +88,31 @@ in
         wantedBy = [ "multi-user.target" ];
         before = [ "bluetooth.service" ];
         requiredBy = [ "bluetooth.service" ];
+        after = [ "sys-subsystem-bluetooth-devices-hci0.device" ];
+        wants = [ "sys-subsystem-bluetooth-devices-hci0.device" ];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
-          ExecStart = "${pkgs.util-linux}/bin/script -q -c '${pkgs.bluez}/bin/btmgmt --index 0 public-addr ${bluetoothMac}' /dev/null";
+          # The controller starts "unconfigured" and is absent from `btmgmt
+          # info` until it has a public address. Wait for it to show up in
+          # `btmgmt config`, then set a stable locally administered address.
+          # btmgmt is interactive; feed it "yes" so it does not exit on EOF.
+          ExecStart = pkgs.writeShellScript "x13s-bt-mac" ''
+            for attempt in {1..20}; do
+              if ${pkgs.coreutils}/bin/timeout 1 \
+                ${pkgs.bluez}/bin/btmgmt --index 0 config 2>/dev/null \
+                | ${pkgs.gnugrep}/bin/grep -q 'public-address'; then
+                break
+              fi
+              ${pkgs.coreutils}/bin/sleep 0.25
+            done
+
+            id=$(${pkgs.coreutils}/bin/cat /sys/devices/soc0/serial_number 2>/dev/null || true)
+            [ -n "$id" ] || id=$(${pkgs.coreutils}/bin/cat /etc/machine-id)
+            digest=$(printf 'bt:%s' "$id" | ${pkgs.coreutils}/bin/sha256sum | ${pkgs.coreutils}/bin/cut -c1-10)
+            address="02:''${digest:0:2}:''${digest:2:2}:''${digest:4:2}:''${digest:6:2}:''${digest:8:2}"
+            ${pkgs.coreutils}/bin/yes 2>/dev/null | ${pkgs.bluez}/bin/btmgmt public-addr "$address" || true
+          '';
         };
       };
 

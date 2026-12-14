@@ -65,6 +65,12 @@ in
         trusted-users = trustedUsers lib hostContext.user "@wheel";
       };
 
+      nix.gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 14d";
+      };
+
       systemd.slices."nix-daemon".sliceConfig = {
         ManagedOOMMemoryPressure = "kill";
         ManagedOOMMemoryPressureLimit = "80%";

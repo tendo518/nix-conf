@@ -1,15 +1,23 @@
 {
   flake.modules.nixos."hosts/laptop-solar-chiyoko/system" =
-    { config, pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       nix.settings = {
         cores = 4;
         max-jobs = 2;
       };
 
-      # Plasma Login Manager (SDDM fork) — https://wiki.nixos.org/wiki/Plasma_Login_Manager
+      # Noctalia Greeter (greetd) — https://docs.noctalia.dev/greeter/
       # Only one display manager can be active, so disable SDDM from desktop/base.
-      services.displayManager.plasma-login-manager.enable = true;
+      services.displayManager.noctalia-greeter = {
+        enable = true;
+        settings.keyboard.layout = "us";
+      };
       services.displayManager.sddm.enable = lib.mkForce false;
 
       # Synaptics Prometheus fingerprint reader (USB 06cb:00fc, supported by
@@ -21,19 +29,20 @@
         enablePam = false;
       };
       # Opt in sudo explicitly; its prompt can be triggered by a background
-      # process, which is why enablePam stays off (see above).
-      security.pam.services.sudo.fprintAuth = true;
-      # Fingerprint at the Plasma Login Manager greeter. Not enabled via
-      # `fprintAuth` (plasmalogin sets `useDefaultRules = false`), and
-      # deliberately not on `login`: the noctalia lock screen authenticates
-      # through it and would then wait for a finger even after a correct
-      # password. Order the rule after `login`, so a typed password still wins
-      # immediately and an empty submit starts the fingerprint check.
-      security.pam.services.plasmalogin.rules.auth.fprintd = {
-        order =
-          config.security.pam.services.plasmalogin.rules.auth.login.order + 100;
-        control = "sufficient";
-        modulePath = "${config.services.fprintd.package}/lib/security/pam_fprintd.so";
+      # process, which is why enablePam stays off (see above). PAM is
+      # serialised, so place fprintd after pam_unix: a typed password returns
+      # immediately, while an empty submit falls through to the fingerprint
+      # reader. Keep fprintd off `login` too: the noctalia lock screen
+      # authenticates through it and would otherwise wait for a finger.
+      security.pam.services.sudo = {
+        fprintAuth = true;
+        rules.auth.fprintd = {
+          order = config.security.pam.services.sudo.rules.auth.unix.order + 100;
+          settings = {
+            max-tries = 1;
+            timeout = 10;
+          };
+        };
       };
 
       services.power-profiles-daemon.enable = false;
