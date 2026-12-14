@@ -14,6 +14,7 @@
     excludeModules = [
       "apps/deskflow"
       "apps/gaming"
+      "apps/openlogi"
       "apps/wireshark"
       "desktop/plasma"
       "system/disable-sleep"

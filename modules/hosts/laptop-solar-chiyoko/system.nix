@@ -60,7 +60,6 @@
         darktable
         imagemagick
         moonlight-qt
-        openlogi
         ghostty
       ];
 

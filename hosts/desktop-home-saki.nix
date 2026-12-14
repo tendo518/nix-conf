@@ -12,6 +12,7 @@
       "hardware"
     ];
     excludeModules = [
+      "apps/openlogi"
       "desktop/niri"
       "hardware/lenovo-x13s"
       # "network/mihomo" # Keep the shared network stack without Mihomo.

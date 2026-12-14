@@ -29,7 +29,6 @@ _: {
         # stats
         drawio
         moonlight-qt
-        openlogi
         flclash
         keepingyouawake
         zotero
