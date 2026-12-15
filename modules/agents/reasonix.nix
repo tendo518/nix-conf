@@ -15,7 +15,7 @@
         exec ${lib.getExe pkgs.llm-agents.reasonix} "$@"
       '';
 
-      reasonixConfig = (pkgs.formats.toml { }).generate "reasonix-config.toml" {
+      reasonixConfig = (pkgs.formats.json { }).generate "reasonix-settings.json" {
         config_version = 5;
         language = "zh";
         ui = {
@@ -65,10 +65,7 @@
 
       # default_model, providers, and credentials are injected by Magpie.
       home.activation.setupReasonixConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        cfg="$HOME/.reasonix/config.toml"
-        mkdir -p "$(dirname "$cfg")"
-        rm -f "$cfg"
-        install -m 600 ${reasonixConfig} "$cfg"
+        run ${import ./_merge-settings.nix pkgs} "$HOME/.reasonix/config.toml" ${reasonixConfig}
       '';
     };
 }

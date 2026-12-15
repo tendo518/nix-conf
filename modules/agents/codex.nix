@@ -7,9 +7,7 @@
       ...
     }:
     let
-      toml = pkgs.formats.toml { };
-
-      codexConfig = toml.generate "codex-config.toml" {
+      codexConfig = (pkgs.formats.json { }).generate "codex-settings.json" {
         approval_policy = "on-request";
         approvals_reviewer = "auto_review";
         sandbox_mode = "workspace-write";
@@ -45,13 +43,11 @@
 
       home.activation.setupCodexConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         cfgDir="${config.xdg.configHome}/codex"
-        mkdir -p "$cfgDir"
+        run ${import ./_merge-settings.nix pkgs} "$cfgDir/config.toml" ${codexConfig}
         if [ -e "$HOME/.codex" ] && [ ! -L "$HOME/.codex" ]; then
-          mv "$HOME/.codex" "$HOME/.codex.bak.$(date +%s)"
+          run mv "$HOME/.codex" "$HOME/.codex.bak.$(date +%s)"
         fi
-        ln -sfn "$cfgDir" "$HOME/.codex"
-        rm -f "$cfgDir/config.toml" "$cfgDir"/codex-*.config.toml
-        install -m 0644 ${codexConfig} "$cfgDir/config.toml"
+        run ln -sfn "$cfgDir" "$HOME/.codex"
       '';
     };
 }

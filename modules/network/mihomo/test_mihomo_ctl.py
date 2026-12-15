@@ -1287,6 +1287,9 @@ ctl.run_tray(core, child_pid_file.with_name('settings.json'))
                     0, lambda: self.finished.emit(0, self.ExitStatus.NormalExit)
                 )
 
+            def readAllStandardOutput(self):
+                return QtCore.QByteArray()
+
         selected = "other"
         outbound = "sub-demo"
         node_calls = []

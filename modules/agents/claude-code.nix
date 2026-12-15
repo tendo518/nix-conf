@@ -24,9 +24,7 @@
       ];
 
       home.activation.setupClaudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        mkdir -p "$HOME/.claude"
-        rm -f "$HOME/.claude/settings.json"
-        install -m 0644 ${settings} "$HOME/.claude/settings.json"
+        run ${import ./_merge-settings.nix pkgs} "$HOME/.claude/settings.json" ${settings}
       '';
     };
 }

@@ -75,18 +75,9 @@
       # Start Pi with the codemode tool enabled by default.
       home.shellAliases.pi-code = "pi --tools +codemode";
 
-      # Keep editable settings writable. Provider and model files are owned by
-      # Magpie and are deliberately not written here.
       home.activation.setupPiSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        piSettings="$HOME/.pi/agent/settings.json"
-        openTui="$HOME/.pi/agent/open-tui.json"
-        mkdir -p "$(dirname "$piSettings")"
-
-        rm -f "$piSettings"
-        install -m 600 ${piSettingsDefaults} "$piSettings"
-
-        rm -f "$openTui"
-        install -m 644 ${openTuiDefaults} "$openTui"
+        run ${import ./_merge-settings.nix pkgs} "$HOME/.pi/agent/settings.json" ${piSettingsDefaults}
+        run install -m 644 ${openTuiDefaults} "$HOME/.pi/agent/open-tui.json"
       '';
     };
 }

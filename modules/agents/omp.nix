@@ -6,7 +6,7 @@
       ...
     }:
     let
-      configYml = builtins.toJSON {
+      configJson = builtins.toJSON {
         setupVersion = 1;
         startup = {
           checkUpdate = false;
@@ -74,18 +74,14 @@
         secrets.enabled = true;
       };
 
-      configDefaults = pkgs.writeText "omp-config.yml" configYml;
+      configDefaults = pkgs.writeText "omp-settings.json" configJson;
     in
     {
       home.packages = [ pkgs.llm-agents.omp ];
 
       # models.yml and modelRoles are injected by Magpie.
       home.activation.setupOmpConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        ompDir="$HOME/.omp/agent"
-        mkdir -p "$ompDir"
-
-        rm -f "$ompDir/config.yml"
-        install -m 600 ${configDefaults} "$ompDir/config.yml"
+        run ${import ./_merge-settings.nix pkgs} "$HOME/.omp/agent/config.yml" ${configDefaults}
       '';
     };
 }
