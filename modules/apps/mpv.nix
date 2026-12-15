@@ -8,12 +8,13 @@
       programs.mpv = {
         enable = true;
         config = {
-          profile = "gpu-hq";
+          profile = "high-quality";
+          hwdec = "auto";
           cursor-autohide = 100;
           ytdl-raw-options = "yes-playlist=";
           audio-file-auto = "fuzzy";
-          audio-file-paths = "**";
-          sub-file-paths = "**";
+          audio-file-paths = "audio:Audio";
+          sub-file-paths = "sub:Sub:subs:Subs:subtitles:Subtitles";
           sub-auto = "fuzzy";
           slang = "rus,russian,ru,eng,en,english";
           alang = "ja,jpn,japanese,jp,eng,en,english";
@@ -57,6 +58,7 @@
             mpris
           ];
         scriptOpts = {
+          autoload.images = "no";
           quality-menu = {
             quality_strings_video = ''[ {"1080p" : "bestvideo[height<=?1080]"}, {"720p" : "bestvideo[height<=?720]"}, {"480p" : "bestvideo[height<=?480]"}, {"360p" : "bestvideo[height<=?360]"}, {"240p" : "bestvideo[height<=?240]"}, {"144p" : "bestvideo[height<=?144]"} ]'';
             columns_video = "-resolution|bitrate_total,size,codec_video";
