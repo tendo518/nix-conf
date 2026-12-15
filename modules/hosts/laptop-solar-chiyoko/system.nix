@@ -3,7 +3,6 @@
     {
       config,
       pkgs,
-      lib,
       ...
     }:
     {
@@ -13,12 +12,10 @@
       };
 
       # Noctalia Greeter (greetd) — https://docs.noctalia.dev/greeter/
-      # Only one display manager can be active, so disable SDDM from desktop/base.
       services.displayManager.noctalia-greeter = {
         enable = true;
         settings.keyboard.layout = "us";
       };
-      services.displayManager.sddm.enable = lib.mkForce false;
 
       # Synaptics Prometheus fingerprint reader (USB 06cb:00fc, supported by
       # libfprint). enablePam would add fingerprint auth to every PAM service
@@ -59,7 +56,6 @@
 
       environment.systemPackages = with pkgs; [
         libcamera
-        zathura
         telegram-desktop
         chromium
         llm-agents.herdr-app # desktop GUI, backed by herdr-core
@@ -69,7 +65,6 @@
         darktable
         imagemagick
         moonlight-qt
-        ghostty
       ];
 
     };

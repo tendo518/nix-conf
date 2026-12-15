@@ -56,13 +56,6 @@
       # improve desktop responsiveness when updating the system
       nix.daemonCPUSchedPolicy = "idle";
 
-      # Display manager (login screen)
-      services.displayManager.sddm = {
-        enable = true;
-        enableHidpi = true;
-        wayland.enable = true;
-      };
-
       # XDG desktop portal
       xdg.portal = {
         enable = true;

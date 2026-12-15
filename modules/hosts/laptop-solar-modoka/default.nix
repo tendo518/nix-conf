@@ -56,27 +56,13 @@ _: {
     };
 
   flake.modules.home."hosts/laptop-solar-modoka" =
+    { pkgs, ... }:
     {
-      config,
-      pkgs,
-      ...
-    }:
-    {
-      imports = [ ];
-
       # Texlive for Chinese/English writing with IEEE templates
       home.packages = [
         pkgs.texliveFull
         pkgs.pdf2svg
         pkgs.ghostscript
       ];
-
-      xdg = {
-        enable = true;
-        cacheHome = "${config.home.homeDirectory}/.cache";
-        configHome = "${config.home.homeDirectory}/.config";
-        dataHome = "${config.home.homeDirectory}/.local/share";
-        stateHome = "${config.home.homeDirectory}/.local/state";
-      };
     };
 }

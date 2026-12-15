@@ -12,7 +12,6 @@
         dsh-desktop # DSH NEXT desktop client, shares ~/.dsh with the CLI
         # yt-dlp  # upstream deno build fail
         qq
-        deskflow
         llm-agents.chatgpt
         obs-studio
         calibre
@@ -27,7 +26,6 @@
         darktable
         imagemagick
         gcc
-        clang
         realesrgan-ncnn-vulkan
 
         # Texlive for Chinese/English writing with IEEE templates

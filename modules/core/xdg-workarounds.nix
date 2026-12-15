@@ -456,14 +456,6 @@
         hsts-file = ${xdg.stateHome}/wget-hsts
       '';
 
-      # npm config (partial - already handled in langs.nix but included here for completeness)
-      # xdg.configFile."npm/npmrc".text = ''
-      #   prefix=${xdg.dataHome}/npm
-      #   cache=${xdg.cacheHome}/npm
-      #   init-module=${xdg.configHome}/npm/config/npm-init.js
-      #   logs-dir=${xdg.stateHome}/npm/logs
-      # '';
-
       # Zsh history and completion directories
       xdg.configFile."zsh/.zshrc" = lib.mkIf config.programs.zsh.enable {
         text = ''
@@ -480,37 +472,11 @@
       # Create necessary directories
       # ═══════════════════════════════════════════════════════════════════════
       home.activation.createXdgDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        # Create common XDG directories
-        mkdir -p "${xdg.configHome}"
-        mkdir -p "${xdg.dataHome}"
-        mkdir -p "${xdg.cacheHome}"
-        mkdir -p "${xdg.stateHome}"
-
-        # Create application-specific directories that are commonly needed
-        mkdir -p "${xdg.configHome}/aws"
-        mkdir -p "${xdg.configHome}/docker"
-        mkdir -p "${xdg.configHome}/kube"
-        mkdir -p "${xdg.configHome}/npm"
-        mkdir -p "${xdg.configHome}/pg"
-        mkdir -p "${xdg.configHome}/readline"
-        mkdir -p "${xdg.configHome}/zsh"
-        mkdir -p "${xdg.configHome}/ripgrep/"
-
-        mkdir -p "${xdg.dataHome}/cargo"
-        mkdir -p "${xdg.dataHome}/go"
-        mkdir -p "${xdg.dataHome}/julia"
-        mkdir -p "${xdg.dataHome}/npm"
-        mkdir -p "${xdg.dataHome}/rustup"
-        mkdir -p "${xdg.dataHome}/terminfo"
-        mkdir -p "${xdg.dataHome}/wineprefixes"
-
-        mkdir -p "${xdg.cacheHome}/go"
-        mkdir -p "${xdg.cacheHome}/npm"
-        mkdir -p "${xdg.cacheHome}/python"
-        mkdir -p "${xdg.cacheHome}/zsh"
-
-        mkdir -p "${xdg.stateHome}/python"
-        mkdir -p "${xdg.stateHome}/zsh"
+        run mkdir -p \
+          "${xdg.configHome}"/{aws,docker,kube,npm,pg,readline,zsh,ripgrep} \
+          "${xdg.dataHome}"/{cargo,go,julia,npm,rustup,terminfo,wineprefixes} \
+          "${xdg.cacheHome}"/{go,npm,python,zsh} \
+          "${xdg.stateHome}"/{python,zsh}
       '';
     };
 }

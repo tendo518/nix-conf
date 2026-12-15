@@ -1,7 +1,6 @@
 {
   flake.modules.home."apps/firefox" =
     {
-      config,
       lib,
       pkgs,
       ...

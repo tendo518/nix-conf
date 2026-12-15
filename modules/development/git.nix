@@ -11,11 +11,10 @@
       useremail = userContext.email;
     in
     {
-      # Home Manager writes ~/.config/git/config when XDG is enabled. Preserve a
-      # pre-existing legacy config instead of deleting user-owned data.
-      home.activation.backupLegacyGitconfig = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
-        if [ -e "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
-          mv "$HOME/.gitconfig" "$HOME/.gitconfig.before-home-manager.$(date +%s)"
+      # Wait until Home Manager has linked ~/.config/git/config before moving the legacy file.
+      home.activation.backupLegacyGitconfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
+          run mv -nT "$HOME/.gitconfig" "$HOME/.gitconfig.before-home-manager.$(date +%s)"
         fi
       '';
 
