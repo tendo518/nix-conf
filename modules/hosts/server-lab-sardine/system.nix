@@ -1,13 +1,7 @@
 # System settings recovered from server-lab-sardine.
-#
-# The recovered server is a headless lab box with DHCP on enp1s0, the
-# default systemd-boot/sshd/fail2ban/oomd stack, and no nix-ld helper.
 { lib, ... }:
 {
   flake.modules.nixos."hosts/server-lab-sardine/system" = _: {
-    # Reuse system/base for its journald/nscd/no-file/limit defaults.  nix-ld
-    # is opt-in through system/nix-ld and is intentionally absent here.
-
     # Recovered network state: predictable names, firewall enabled with
     # ping allowed. Per-interface DHCP is configured in router.nix.
     networking.useDHCP = false;
@@ -23,7 +17,6 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKLqKE9nQVet+MSWdtO0mlECDSwJz8md4ZIZgv9y09KR"
     ];
 
-    # Recovered account state: locked password, uid 1001, wheel only.
     users.mutableUsers = false;
     users.users.tendo = {
       uid = 1001;

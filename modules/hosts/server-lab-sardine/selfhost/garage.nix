@@ -1,14 +1,24 @@
 # Garage v2: lightweight S3-compatible object storage.
 #   S3 API:    :3900
 #   Web host:  :3902
-#   Admin API: :3903 (tailnet only)
+#   Admin API: :3903 (LAN and tailnet)
 _: {
   flake.modules.nixos."hosts/server-lab-sardine/selfhost/garage" =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
+      age.secrets.garage-env = {
+        file = ../../../../secrets/garage-env.age;
+        owner = "root";
+        mode = "0400";
+      };
+
+      # The decrypted environment file keeps the same path when its contents change.
+      systemd.services.garage.restartTriggers = [ config.age.secrets.garage-env.file ];
+
       services.garage = {
         enable = true;
         package = pkgs.garage_2;
+        environmentFile = config.age.secrets.garage-env.path;
         settings = {
           metadata_dir = "/var/lib/garage/meta";
           data_dir = "/var/lib/garage/data";
@@ -18,7 +28,6 @@ _: {
           # Only the LAN/tailnet firewall openings expose these service ports.
           rpc_bind_addr = "127.0.0.1:3901";
           rpc_public_addr = "127.0.0.1:3901";
-          rpc_secret = "2f3105f65923a12c39a942502049ce778f44a0e469a1cfe19ec31e0e4f8b2847";
 
           s3_api = {
             s3_region = "us-east-1";
@@ -33,7 +42,6 @@ _: {
 
           admin = {
             api_bind_addr = "0.0.0.0:3903";
-            admin_token = "4deed2a5ba0024e1f2f73201afbde73d6b5036440d874b33b7bc51591358f0b6";
           };
         };
       };

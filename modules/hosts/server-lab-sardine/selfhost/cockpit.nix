@@ -21,7 +21,6 @@ _: {
         ];
         # Any origin works so the console keeps working if we migrate to a
         # different tailnet IP / hostname (or reach it via the Caddy proxy).
-        # The socket itself is bound to loopback below.
         allowed-origins = [ "*" ];
         settings.WebService.LoginTo = false;
       };
