@@ -1,10 +1,16 @@
 {
   flake.modules.nixos."system/boot" =
-    { pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       # Bootloader
       boot.loader.systemd-boot = {
         enable = lib.mkDefault true; # some may override this, e.g. lanzaboote
+        bootCounting.enable = lib.mkDefault config.boot.loader.systemd-boot.enable;
         # we use Git for version control, so we don't need to keep too many generations.
         configurationLimit = lib.mkDefault 10;
         # pick the highest resolution for systemd-boot's console.

@@ -101,7 +101,7 @@ nix-switch-darwin hostname=`hostname -s` *args:
 # Garbage collect unused nix store entries (system & user).
 [group('Maintenance')]
 clean:
-    nh clean all --keep 3 --ask
+    bash scripts/clean.sh --ask
 
 # Update all flake inputs and switch system.
 [group('Maintenance')]

@@ -72,7 +72,7 @@ Key features:
 - **Disk management** via `disko` (declarative partitioning)
 - **Secure boot** via `lanzaboote` (NixOS only)
 - **Custom overlays** (`llm-agents` AI tools, pinned package builds from `packages/`)
-- **LLM agent tooling** via `numtide/llm-agents.nix` (`modules/agents/`: Claude Code, Codex, OpenCode, ...)
+- **LLM agent tooling** via `numtide/llm-agents.nix` (`modules/agents/` and Magpie)
 
 ## Core Architecture
 
@@ -173,21 +173,21 @@ Module name resolution (in `flake/_lib/host-builder.nix`):
 
 ### Host Options
 
-Host/user context is computed before module evaluation and injected via `specialArgs`:
+Every host uses Home Manager. Host/user context is computed before module evaluation and injected via `specialArgs`:
 - NixOS/Darwin modules receive `hostContext = { hostname, user }` (e.g. `{ hostContext, ... }:`), where `user` is the typed user config
 - Home Manager modules receive both `hostContext` and `userContext` (the user config) via `extraSpecialArgs`
 
 Use `hostContext.user.name` instead of the old `config.host.user.name` path.
 
-### Overlays (`modules/overlays/`)
+### Overlays
 
-Custom overlays are defined in `modules/overlays/default.nix` (exposed as `config.flake.overlays`):
-- `llm-agents` - AI tools from `numtide/llm-agents.nix`
-- `ticktick`, `skimpdf`, `deskflow`, `flclash` - pinned local builds from `packages/` (platform guards per package)
+Register local packages once in `packages/default.nix`. The named overlays
+feed both `flake.packages` and `flake.overlays`. `flake/overlays.nix` adds
+`llm-agents` and keeps the upstream TickTick and Zotero fallbacks.
 
 ## Common Commands (Justfile)
 
-The `nh` tool is used for most operations. Set `NH_FLAKE` to point to this repo:
+The Justfile sets `NH_FLAKE` to this repository for `nh` commands.
 
 ```bash
 just                          # List all commands
@@ -202,12 +202,12 @@ just remote-boot-nixos <host> [target]    # Set a remote NixOS host's boot defau
 just remote-install-nixos <host> [target] # Reinstall a NixOS host via nix-anywhere
 just up                       # Update all flake inputs
 just up-input <input>         # Update specific flake input
-just clean                    # Garbage collect (keep 3 generations)
+just clean                    # Garbage collect (keep at least 3 generations and the last 14 days)
 just edit-secret <path>       # Edit agenix secret (e.g., secrets/api-key.age)
 just edit-password <path>     # Edit agenix password secret (auto-hashes with sha-512)
 just install-nixos <host> <ip> # Install NixOS via nix-anywhere
 just fmt                      # Format all Nix files
-just check                    # Check flake outputs
+just check                    # Check flake outputs and run native tests
 just check-all                # Check flake outputs for all systems
 just generations              # List NixOS generations
 just history                  # View nix-switch history (OS-aware)
@@ -240,7 +240,7 @@ just nix-switch-darwin        # Raw darwin-rebuild switch
 - `nixos-anywhere` is a reinstall tool, not an update tool. Its default
   `--disko-mode disko` phase unmounts and destroys the filesystems on the
   configured disks before creating/formatting them again.
-- After kexec, the installer is **not** on the tailnet, so `<host>.tailscale`
+- After kexec, the installer is **not** on the tailnet, so `<host>.tailnet`
   becomes unreachable. Do not run nixos-anywhere against a box you cannot
   reach physically/IPMI/LAN — you can strand it in the kexec installer.
 - To update an already-running host, use `nixos-rebuild switch --target-host`
@@ -261,6 +261,9 @@ just nix-switch-darwin        # Raw darwin-rebuild switch
 flake/                  # Flake-parts assembly, outputs, options, and private host builder
 ├── _lib/host-builder.nix
 ├── default.nix
+├── checks.nix            # Agent settings and Linux Mihomo regression tests
+├── dev-shell.nix
+├── overlays.nix
 ├── host-options.nix
 ├── nixos-configurations.nix
 └── darwin-configurations.nix
@@ -274,12 +277,12 @@ modules/
 │   ├── laptop-solar-chiyoko/ # hardware.nix, system.nix (aarch64 ThinkPad X13s)
 │   ├── laptop-solar-modoka/  # Darwin (macOS) modules
 │   └── server-lab-sardine/   # hardware, system, router, and self-hosted services
-├── core/               # Core system modules (nix, nixpkgs, ssh, users, editors, shell, xdg)
+├── core/               # Core system modules (nix, nixpkgs, users, editors, shell, xdg)
 ├── system/             # System configuration
 ├── desktop/            # Desktop environment (fonts, plasma, input-method, niri)
 ├── agents/             # LLM agent CLIs (claude-code, codex, omp, pi, reasonix)
 ├── apps/               # Applications (ghostty, kitty, mpv, vscode, neovim, yazi, firefox)
-├── network/            # Network configuration (tailscale, tailnet, syncthing, tproxy)
+├── network/            # Network configuration (Tailscale, SSH client, Mihomo)
 ├── development/        # Development tools
 └── hardware/           # Hardware-specific config (nvidia, fwupd, lenovo-x13s)
 
@@ -288,15 +291,11 @@ secrets/                # Agenix encrypted secrets
 
 packages/               # Custom package definitions; platform guards per package where needed
 ├── _sources/           # nvfetcher's generated.nix/json
-├── nvfetcher/          # static/dynamic source manifests
-├── sources.nix         # Loads generated sources for package derivations
-├── ticktick.nix        # TickTick app with macOS support
-├── skimpdf.nix         # Skim PDF with macOS support
-├── deskflow.nix        # Deskflow with macOS support
-└── flclash.nix         # FlClash with macOS support
+├── nvfetcher/base.toml # Source manifest
+└── default.nix         # Package registration and platform guards
 
 scripts/                # Helpers (check-nixpkgs-pr-channel.py)
-docs/                   # Runbooks and notes (agenix setup, hardware debugging)
+docs/topology.md        # Network, deployment and service access
 ```
 
 ## Development Workflow
@@ -388,33 +387,31 @@ package derivation itself. Source versions and hashes are managed by
    package with no such feed at all should fall back to
    `src.manual = "<version>"`, bumped by hand.
 
-3. Register the package in `packages/default.nix` and pass the generated
-   sources. For a package that builds on all configured systems:
+3. Register the package once in `packages/default.nix`. For a Darwin-only
+   package add `name = ./name.nix;` to `darwinPackages`. For other targets
+   use a named overlay. The `call` helper passes generated sources.
 
    ```nix
-   name = pkgs.callPackage ./name.nix { inherit sources; };
-   ```
-
-   For a platform-specific package, guard it by host platform:
-
-   ```nix
-   name =
-     if pkgs.stdenv.hostPlatform.isDarwin then
-       pkgs.callPackage ./name.nix { inherit sources; }
-     else
-       null;
+   name = final: prev: prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+     name = call final ./name.nix;
+   };
    ```
 
 4. Regenerate and stage the source files before evaluating:
 
    ```bash
-   printf '[keys]\ngithub = "%s"\n' "$(gh auth token)" > /tmp/nvchecker-key.toml
-   nix run nixpkgs#nvfetcher -- \
-     --config packages/nvfetcher/base.toml \
-     --build-dir packages/_sources \
-     --keyfile /tmp/nvchecker-key.toml \
-     --retry 3
-   git add packages/_sources packages/nvfetcher packages/<name>.nix  # or packages/<name>/
+   (
+     set -e
+     keyfile=$(mktemp)
+     trap 'rm -f "$keyfile"' EXIT
+     printf '[keys]\ngithub = "%s"\n' "$(gh auth token)" > "$keyfile"
+     nix run nixpkgs#nvfetcher -- \
+       --config packages/nvfetcher/base.toml \
+       --build-dir packages/_sources \
+       --keyfile "$keyfile" \
+       --retry 3
+   ) &&
+     git add packages/_sources packages/nvfetcher packages/default.nix packages/<name>.nix  # or packages/<name>/
    ```
 
 5. Verify locally on a system that matches the package's platform:
@@ -425,11 +422,9 @@ package derivation itself. Source versions and hashes are managed by
    git diff -- packages/<name>.nix
    ```
 
-The scheduled workflow (`update-packages.yml`) generates the combined config,
-runs `nvfetcher`, and includes `generated.nix`/`generated.json` in the update
-PR. Run the complete manifest rather than a filtered subset: `nvfetcher`
-regenerates the source file and would otherwise remove entries that were not
-included in the run.
+The scheduled workflow (`update-packages.yml`) runs `nvfetcher` with the full
+manifest and updates a single `chore/update-packages` PR. Keep all entries in
+the run because regenerating a subset would drop unrelated package sources.
 
 ### Editing Secrets
 
@@ -450,7 +445,7 @@ just edit-password secrets/tendo-password.age
 ### Checking Temporary Overlay Fixes
 
 Use the repo-local nixpkgs PR/channel helper before removing upstream
-workarounds from `modules/overlays/default.nix`:
+workarounds from `flake/overlays.nix`:
 
 ```bash
 # Check PR markers found in the overlay against nixos-unstable.
@@ -471,7 +466,7 @@ mistake them for channel-tracked PRs.
 
 When adding a temporary overlay fixup:
 
-1. Keep the patch scoped to the affected package in `modules/overlays/default.nix`.
+1. Keep the patch scoped to the affected package in `flake/overlays.nix`.
 2. Put the `pr-tracker:` marker directly above the overlay entry it governs.
 3. Include `target=<channel>` for the channel that makes the fix removable and
    `package=<attr>` for the local package attr being patched.

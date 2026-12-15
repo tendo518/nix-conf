@@ -52,6 +52,8 @@
         ];
       };
 
+      services.btrfs.autoScrub.enable = true;
+
       swapDevices = [ ];
 
       # Secure boot with lanzaboote

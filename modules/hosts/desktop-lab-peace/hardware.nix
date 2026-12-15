@@ -75,6 +75,15 @@
         }
       ];
 
+      services.btrfs.autoScrub = {
+        enable = true;
+        # /mnt/data is a separate disk declared via systemd.mounts.
+        fileSystems = [
+          "/"
+          "/mnt/data"
+        ];
+      };
+
       swapDevices = [ ];
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

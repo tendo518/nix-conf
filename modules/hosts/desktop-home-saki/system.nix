@@ -43,7 +43,6 @@
         darktable
         imagemagick
         gcc
-        clang
         realesrgan-ncnn-vulkan
         qbittorrent
         libimobiledevice
@@ -74,6 +73,12 @@
           nixos-version.enable = false;
           nixos-generate-config.enable = false;
         };
+      };
+
+      # The store shares space with /home on this 1 TB filesystem.
+      nix.settings = {
+        min-free = lib.mkForce (15 * 1024 * 1024 * 1024);
+        max-free = lib.mkForce (35 * 1024 * 1024 * 1024);
       };
 
       # NFS mounts for NAS

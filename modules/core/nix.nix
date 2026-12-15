@@ -47,7 +47,13 @@ let
 in
 {
   flake.modules.nixos."core/nix" =
-    { hostContext, lib, ... }:
+    {
+      config,
+      hostContext,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       imports = [ commonModule ];
 
@@ -65,11 +71,17 @@ in
         trusted-users = trustedUsers lib hostContext.user "@wheel";
       };
 
-      nix.gc = {
-        automatic = true;
-        dates = "weekly";
-        options = "--delete-older-than 14d";
+      systemd.services.nh-clean = {
+        description = "Clean Nix generations while retaining the booted system";
+        startAt = "weekly";
+        path = [
+          pkgs.nh
+          config.nix.package
+        ];
+        serviceConfig.Type = "oneshot";
+        script = builtins.readFile ../../scripts/clean.sh;
       };
+      systemd.timers.nh-clean.timerConfig.Persistent = true;
 
       systemd.slices."nix-daemon".sliceConfig = {
         ManagedOOMMemoryPressure = "kill";
