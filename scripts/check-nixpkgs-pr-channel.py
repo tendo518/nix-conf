@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parent.parent
-OVERLAY = REPO / "modules" / "overlays" / "default.nix"
+OVERLAY = REPO / "flake" / "overlays.nix"
 
 OWNER = "NixOS"
 PROJECT = "nixpkgs"
@@ -286,7 +286,7 @@ def main() -> int:
         else:
             print("Overlay refs: none")
 
-    if not requests:
+    if not requests and not args.overlay:
         print("error: pass a PR number or use --overlay", file=sys.stderr)
         return 2
 

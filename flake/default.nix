@@ -25,7 +25,8 @@
     {
       formatter = pkgs.nixfmt-tree;
 
-      # Export all custom packages to flake outputs (filter out nulls from platform-conditionals)
-      packages = pkgs.lib.filterAttrs (_: pkg: pkg != null) (import ../packages { inherit pkgs; });
+      packages = pkgs.lib.mergeAttrsList (
+        map (overlay: overlay pkgs pkgs) (builtins.attrValues (import ../packages))
+      );
     };
 }

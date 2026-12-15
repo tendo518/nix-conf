@@ -1,34 +1,23 @@
 { lib }:
 let
-  moduleMatches =
-    allKeys: name: builtins.elem name allKeys || builtins.any (k: lib.hasPrefix "${name}/" k) allKeys;
+  matches = name: key: name == key || lib.hasPrefix "${name}/" key;
 
   validateModuleNames =
     label: registries: names:
     let
       allKeys = builtins.concatLists (map builtins.attrNames registries);
-      unknown = builtins.filter (name: !moduleMatches allKeys name) names;
+      unknown = builtins.filter (name: !(builtins.any (matches name) allKeys)) names;
     in
-    if unknown != [ ] then
-      throw "${label}: unknown module(s): ${lib.concatStringsSep ", " unknown}"
-    else
-      null;
+    lib.assertMsg (unknown == [ ]) "${label}: unknown module(s): ${lib.concatStringsSep ", " unknown}";
 
   resolveModuleList =
-    label: registry: names: excludeModules:
+    registry: names: excludeModules:
     let
-      allKeys = builtins.attrNames registry;
-
-      resolveKeys =
-        name:
-        lib.optional (builtins.elem name allKeys) name
-        ++ builtins.filter (k: lib.hasPrefix "${name}/" k) allKeys;
-
-      includedKeys = lib.unique (builtins.concatMap resolveKeys names);
-      excludedKeys = lib.unique (builtins.concatMap resolveKeys excludeModules);
-      finalKeys = builtins.filter (k: !builtins.elem k excludedKeys) includedKeys;
+      keys = builtins.attrNames registry;
+      expand = builtins.concatMap (name: builtins.filter (matches name) keys);
+      selected = lib.subtractLists (expand excludeModules) (lib.unique (expand names));
     in
-    builtins.map (k: registry.${k}) finalKeys;
+    map (key: registry.${key}) selected;
 
   withClass =
     class: modules:
@@ -54,12 +43,10 @@ let
     cfg: target:
     let
       systemModules = moduleRegistries.${target} or { };
-      homeModules = moduleRegistries.home or { };
-      homeNixOSModules = moduleRegistries.homeNixOS or { };
-      homeDarwinModules = moduleRegistries.homeDarwin or { };
-      allSystemModules = [
-        (moduleRegistries.nixos or { })
-        (moduleRegistries.darwin or { })
+      platformHome = if target == "nixos" then "homeNixOS" else "homeDarwin";
+      homeModules = [
+        (moduleRegistries.home or { })
+        (moduleRegistries.${platformHome} or { })
       ];
     in
     builtins.mapAttrs (
@@ -69,71 +56,41 @@ let
           hostname = name;
           inherit (hostCfg) user;
         };
-        activeModuleValidation = validateModuleNames "host ${name}" [
-          systemModules
-          homeModules
-          homeNixOSModules
-          homeDarwinModules
-        ] hostCfg.modules;
-        exclusionValidation = validateModuleNames "host ${name}" (
-          allSystemModules
-          ++ [
-            homeModules
-            homeNixOSModules
-            homeDarwinModules
-          ]
-        ) hostCfg.excludeModules;
-        moduleValidation = builtins.seq activeModuleValidation exclusionValidation;
+        validate = validateModuleNames "host ${name}";
+        resolve = registry: resolveModuleList registry hostCfg.modules hostCfg.excludeModules;
       in
-      builtins.seq moduleValidation builder {
+      # Exclusions may refer to any platform. Includes must resolve on this host.
+      assert validate ([ systemModules ] ++ homeModules) hostCfg.modules;
+      assert validate (builtins.attrValues moduleRegistries) hostCfg.excludeModules;
+      builder {
         modules = [
           {
-            imports = resolveModuleList "system" systemModules hostCfg.modules hostCfg.excludeModules;
-          }
-          (
-            { lib, ... }:
-            {
-              imports = lib.optional hostCfg.useHomeManager hmModule;
+            imports = resolve systemModules ++ [
+              hmModule
+              agenixModule
+            ];
 
-              config = lib.mkIf hostCfg.useHomeManager {
-                home-manager = {
-                  useUserPackages = true;
-                  useGlobalPkgs = true;
-                  inherit backupFileExtension;
-                  extraSpecialArgs = {
-                    inherit inputs hostContext;
-                    userContext = hostContext.user;
-                  };
-                };
-
-                home-manager.users.${hostCfg.user.name} = {
-                  imports = [
-                    {
-                      home.stateVersion = hostCfg.user.homeStateVersion;
-                      home.username = hostCfg.user.name;
-                      home.homeDirectory = "${homeBase}/${hostCfg.user.name}";
-                    }
-                  ]
-                  ++ [ inputs.agenix.homeManagerModules.default ]
-                  ++ withClass "homeManager" (
-                    resolveModuleList "hm" homeModules hostCfg.modules hostCfg.excludeModules
-                  )
-                  ++ lib.optionals (target == "nixos") (
-                    withClass "homeManager" (
-                      resolveModuleList "hm-nixos" homeNixOSModules hostCfg.modules hostCfg.excludeModules
-                    )
-                  )
-                  ++ lib.optionals (target == "darwin") (
-                    withClass "homeManager" (
-                      resolveModuleList "hm-darwin" homeDarwinModules hostCfg.modules hostCfg.excludeModules
-                    )
-                  );
-                };
+            home-manager = {
+              useUserPackages = true;
+              useGlobalPkgs = true;
+              inherit backupFileExtension;
+              extraSpecialArgs = {
+                inherit inputs hostContext;
+                userContext = hostContext.user;
               };
-            }
-          )
-          {
-            imports = [ agenixModule ];
+              users.${hostCfg.user.name}.imports = [
+                {
+                  home = {
+                    stateVersion = hostCfg.user.homeStateVersion;
+                    username = hostCfg.user.name;
+                    homeDirectory = "${homeBase}/${hostCfg.user.name}";
+                  };
+                }
+                inputs.agenix.homeManagerModules.default
+              ]
+              ++ withClass "homeManager" (builtins.concatMap resolve homeModules);
+            };
+
             networking.hostName = lib.mkDefault name;
             nixpkgs.hostPlatform = hostCfg.hostPlatform;
             system.stateVersion = hostCfg.stateVersion;
@@ -152,7 +109,6 @@ let
                 pkgs = import hostNixpkgs {
                   config = {
                     allowUnfree = true;
-                    # allowBroken = true;
                   };
                   system = config.nixpkgs.hostPlatform.system;
                 };
@@ -170,7 +126,5 @@ let
     ) cfg;
 in
 {
-  inherit
-    mkHostConfigurations
-    ;
+  inherit mkHostConfigurations;
 }

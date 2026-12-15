@@ -11,12 +11,10 @@
       "desktop/input-method"
       "desktop/default-apps-darwin"
       "apps"
-      "network/tailscale"
     ];
     excludeModules = [
       "apps/kitty"
       "apps/mpv"
-      "network/mihomo"
     ];
     user = {
       name = "tendo";

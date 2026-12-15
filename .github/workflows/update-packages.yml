@@ -21,50 +21,26 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      # The update pull request lives on the fixed `chore/update-packages`
-      # branch, so every `chore/update-packages-<run id>` branch is left over
-      # from the per-run branches this workflow used to push. Close their pull
-      # requests first, then drop the branches below.
-      - name: Close superseded update pull requests
+      - name: Delete stale Dependabot branches
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh pr list \
-            --repo "$GITHUB_REPOSITORY" \
-            --state open \
-            --limit 1000 \
-            --json number,headRefName \
-            --jq '.[] | select(.headRefName | startswith("chore/update-packages-")) | .number' |
-            while IFS= read -r number; do
-              gh pr close "$number" \
-                --repo "$GITHUB_REPOSITORY" \
-                --delete-branch \
-                --comment "Superseded: the workflow keeps a single \`chore/update-packages\` branch."
-            done
-
-      - name: Delete stale update branches
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # Dependabot keeps its own branches; only drop them once their pull
-          # request is merged or closed.
-          closed_branches="$(gh pr list \
+          # A branch name can be reused. Only remove the reviewed commit
+          # when the same repository has no open PR on that branch.
+          closed_heads="$(gh pr list \
             --repo "$GITHUB_REPOSITORY" \
             --state all \
             --limit 1000 \
-            --json headRefName,state \
-            --jq '.[] | select(.state == "MERGED" or .state == "CLOSED") | .headRefName')"
+            --json headRefName,headRefOid,state,isCrossRepository \
+            --jq 'map(select(.isCrossRepository == false))
+              | group_by(.headRefName)[]
+              | select(all(.[]; .state == "MERGED" or .state == "CLOSED"))
+              | .[] | [.headRefOid, .headRefName] | join(" ")')"
 
-          gh api --paginate "repos/$GITHUB_REPOSITORY/branches" --jq '.[].name' |
-            while IFS= read -r branch; do
-              case "$branch" in
-                chore/update-packages-*) ;;
-                dependabot/nix/*)
-                  printf '%s\n' "$closed_branches" | grep -Fxq "$branch" || continue
-                  ;;
-                *) continue ;;
-              esac
-
+          gh api --paginate "repos/$GITHUB_REPOSITORY/branches" \
+            --jq '.[] | select(.name | startswith("dependabot/nix/")) | [.commit.sha, .name] | join(" ")' |
+            while read -r sha branch; do
+              grep -Fxq "$sha $branch" <<< "$closed_heads" || continue
               gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$branch"
             done
 

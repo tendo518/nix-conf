@@ -12,10 +12,6 @@ let
   # Host configuration submodule type
   hostConfigType = types.submodule {
     options = {
-      useHomeManager = mkOption {
-        type = types.bool;
-        default = true;
-      };
       modules = mkOption {
         type = types.listOf types.str;
         description = "List of module names to include";
