@@ -16,26 +16,26 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.3.0-rc.1";
+    version = "0.3.0-rc.2";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip";
-      sha256 = "sha256-5gzJfJv2SZrGMMmOUKlrREDp+mCW2/NuQZijQ3bSzUM=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip";
+      sha256 = "sha256-13TA88oQAj1xxdaAcTdKct1nWIl2AlGxO2RaJ9d9ow0=";
     };
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.27-next";
+    version = "2.0.28-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-amd64.deb";
-      sha256 = "sha256-jFRkl4HpObvEcLq0907lZZ6kk5Hxctwn3Ag2v1f7uyg=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-amd64.deb";
+      sha256 = "sha256-fwJYkvoQYBPk0xhjkkSqrOf8jDUh+Nsl1peuuzhfidY=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.27-next";
+    version = "2.0.28-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-arm64.deb";
-      sha256 = "sha256-OlkL7+3cMXDhfnaCTCppt11lSSY8TaQaTkUvUFFvC4s=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-arm64.deb";
+      sha256 = "sha256-ihAEF7DGDjafja9O8EKsZbivGohUJkyHELmV87BiIA4=";
     };
   };
   fcitx5-macos = {
@@ -64,18 +64,18 @@
   };
   flclash-amd64 = {
     pname = "flclash-amd64";
-    version = "0.9.5";
+    version = "0.9.6";
     src = fetchurl {
-      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-amd64.dmg";
-      sha256 = "sha256-adaN4sTach5VTQP5UpUhr7S3UzTYcwa+iQZBbmr2+rg=";
+      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-amd64.dmg";
+      sha256 = "sha256-971bB7hjx1BlZgPshYMPOo0Diad53ixb269BUrPM5Ag=";
     };
   };
   flclash-arm64 = {
     pname = "flclash-arm64";
-    version = "0.9.5";
+    version = "0.9.6";
     src = fetchurl {
-      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-arm64.dmg";
-      sha256 = "sha256-CjUCCcKh740YGj0N1WOuj4auzhYfWk6FVGg8r1AgvYI=";
+      url = "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-arm64.dmg";
+      sha256 = "sha256-ylfyXy8k9cWhiRlRIEp6sbQcRna4Md3tqOjSfwqhqJk=";
     };
   };
   gwfox = {
@@ -160,10 +160,10 @@
   };
   tailscale-standalone = {
     pname = "tailscale-standalone";
-    version = "1.106.5";
+    version = "1.106.6";
     src = fetchurl {
-      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg";
-      sha256 = "sha256-afC8KPFSFbi0i4QGaDxpCYBiTvBOfdZlwVDSzYvX1bo=";
+      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.6-macos.pkg";
+      sha256 = "sha256-BrM0+EzHhcdZwi9FardqvMouE5iMUzKXl1QGUYiLo9s=";
     };
   };
   tencent-meeting-amd64 = {

@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-5gzJfJv2SZrGMMmOUKlrREDp+mCW2/NuQZijQ3bSzUM=",
+            "sha256": "sha256-13TA88oQAj1xxdaAcTdKct1nWIl2AlGxO2RaJ9d9ow0=",
             "type": "url",
-            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.1-mac-arm64.zip"
+            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip"
         },
-        "version": "0.3.0-rc.1"
+        "version": "0.3.0-rc.2"
     },
     "dsh-desktop-amd64": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-jFRkl4HpObvEcLq0907lZZ6kk5Hxctwn3Ag2v1f7uyg=",
+            "sha256": "sha256-fwJYkvoQYBPk0xhjkkSqrOf8jDUh+Nsl1peuuzhfidY=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-amd64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-amd64.deb"
         },
-        "version": "2.0.27-next"
+        "version": "2.0.28-next"
     },
     "dsh-desktop-arm64": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-OlkL7+3cMXDhfnaCTCppt11lSSY8TaQaTkUvUFFvC4s=",
+            "sha256": "sha256-ihAEF7DGDjafja9O8EKsZbivGohUJkyHELmV87BiIA4=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.27-next/DSH-NEXT-2.0.27-next-arm64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-arm64.deb"
         },
-        "version": "2.0.27-next"
+        "version": "2.0.28-next"
     },
     "fcitx5-macos": {
         "cargoLock": null,
@@ -113,11 +113,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-adaN4sTach5VTQP5UpUhr7S3UzTYcwa+iQZBbmr2+rg=",
+            "sha256": "sha256-971bB7hjx1BlZgPshYMPOo0Diad53ixb269BUrPM5Ag=",
             "type": "url",
-            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-amd64.dmg"
+            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-amd64.dmg"
         },
-        "version": "0.9.5"
+        "version": "0.9.6"
     },
     "flclash-arm64": {
         "cargoLock": null,
@@ -128,11 +128,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-CjUCCcKh740YGj0N1WOuj4auzhYfWk6FVGg8r1AgvYI=",
+            "sha256": "sha256-ylfyXy8k9cWhiRlRIEp6sbQcRna4Md3tqOjSfwqhqJk=",
             "type": "url",
-            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-arm64.dmg"
+            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-arm64.dmg"
         },
-        "version": "0.9.5"
+        "version": "0.9.6"
     },
     "gwfox": {
         "cargoLock": null,
@@ -290,11 +290,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-afC8KPFSFbi0i4QGaDxpCYBiTvBOfdZlwVDSzYvX1bo=",
+            "sha256": "sha256-BrM0+EzHhcdZwi9FardqvMouE5iMUzKXl1QGUYiLo9s=",
             "type": "url",
-            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg"
+            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.6-macos.pkg"
         },
-        "version": "1.106.5"
+        "version": "1.106.6"
     },
     "tencent-meeting-amd64": {
         "cargoLock": null,
