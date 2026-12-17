@@ -16,26 +16,26 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.3.0-rc.2";
+    version = "0.3.0-rc.3";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip";
-      sha256 = "sha256-13TA88oQAj1xxdaAcTdKct1nWIl2AlGxO2RaJ9d9ow0=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.3-mac-arm64.zip";
+      sha256 = "sha256-ZkPe3JNykYXfM9124/pXuzRUEeBKZizTznBMaIWMxuU=";
     };
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.28-next";
+    version = "2.0.29-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-amd64.deb";
-      sha256 = "sha256-fwJYkvoQYBPk0xhjkkSqrOf8jDUh+Nsl1peuuzhfidY=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-amd64.deb";
+      sha256 = "sha256-4g7L/QrA8BjoKoRDzdjB4AZqG0RyvbHHBWbNYIzaGg8=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.28-next";
+    version = "2.0.29-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-arm64.deb";
-      sha256 = "sha256-ihAEF7DGDjafja9O8EKsZbivGohUJkyHELmV87BiIA4=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-arm64.deb";
+      sha256 = "sha256-Yxn+3e80loFXaosysETuyAd3NeOzzsvsdvOwYkUUqDk=";
     };
   };
   fcitx5-macos = {
@@ -160,10 +160,10 @@
   };
   tailscale-standalone = {
     pname = "tailscale-standalone";
-    version = "1.106.6";
+    version = "1.106.7";
     src = fetchurl {
-      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.6-macos.pkg";
-      sha256 = "sha256-BrM0+EzHhcdZwi9FardqvMouE5iMUzKXl1QGUYiLo9s=";
+      url = "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg";
+      sha256 = "sha256-94D7NE2Whn/qW6iAI3xjJ0hFSxANE6wP6Hhdf+22hZ0=";
     };
   };
   tencent-meeting-amd64 = {

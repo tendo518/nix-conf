@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-13TA88oQAj1xxdaAcTdKct1nWIl2AlGxO2RaJ9d9ow0=",
+            "sha256": "sha256-ZkPe3JNykYXfM9124/pXuzRUEeBKZizTznBMaIWMxuU=",
             "type": "url",
-            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip"
+            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.3-mac-arm64.zip"
         },
-        "version": "0.3.0-rc.2"
+        "version": "0.3.0-rc.3"
     },
     "dsh-desktop-amd64": {
         "cargoLock": null,
@@ -38,11 +38,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-fwJYkvoQYBPk0xhjkkSqrOf8jDUh+Nsl1peuuzhfidY=",
+            "sha256": "sha256-4g7L/QrA8BjoKoRDzdjB4AZqG0RyvbHHBWbNYIzaGg8=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-amd64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-amd64.deb"
         },
-        "version": "2.0.28-next"
+        "version": "2.0.29-next"
     },
     "dsh-desktop-arm64": {
         "cargoLock": null,
@@ -53,11 +53,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ihAEF7DGDjafja9O8EKsZbivGohUJkyHELmV87BiIA4=",
+            "sha256": "sha256-Yxn+3e80loFXaosysETuyAd3NeOzzsvsdvOwYkUUqDk=",
             "type": "url",
-            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.28-next/DSH-NEXT-2.0.28-next-arm64.deb"
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-arm64.deb"
         },
-        "version": "2.0.28-next"
+        "version": "2.0.29-next"
     },
     "fcitx5-macos": {
         "cargoLock": null,
@@ -290,11 +290,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-BrM0+EzHhcdZwi9FardqvMouE5iMUzKXl1QGUYiLo9s=",
+            "sha256": "sha256-94D7NE2Whn/qW6iAI3xjJ0hFSxANE6wP6Hhdf+22hZ0=",
             "type": "url",
-            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.6-macos.pkg"
+            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg"
         },
-        "version": "1.106.6"
+        "version": "1.106.7"
     },
     "tencent-meeting-amd64": {
         "cargoLock": null,
