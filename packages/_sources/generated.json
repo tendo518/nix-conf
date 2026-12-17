@@ -23,11 +23,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-ZkPe3JNykYXfM9124/pXuzRUEeBKZizTznBMaIWMxuU=",
+            "sha256": "sha256-9HHZiysVaOE0/lk1EOjTy+wNJmIc6uakfHzN0J7N/vI=",
             "type": "url",
-            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.3-mac-arm64.zip"
+            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.4-mac-arm64.zip"
         },
-        "version": "0.3.0-rc.3"
+        "version": "0.3.0-rc.4"
     },
     "dsh-desktop-amd64": {
         "cargoLock": null,
