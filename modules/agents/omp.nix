@@ -55,9 +55,20 @@
         };
         commands.enableClaudeUser = true;
         memory.backend = "off";
-        tui.imeSafeCursor = true;
+        tui = {
+          imeSafeCursor = true;
+          screen = "inline";
+          textSizing = true;
+          codeFrame = true;
+          tight = true;
+          motion = "full";
+        };
         terminal.showProgress = true;
-        composer.tokenRate = true;
+        composer = {
+          tokenRate = true;
+          providerIcon = false;
+          shape = "pi";
+        };
         display = {
           showTokenUsage = true;
           showTurnTime = true;
@@ -65,11 +76,13 @@
           subagentLivePreview = true;
         };
         error.notify = "on";
-        symbolPreset = "nerd";
+        symbolPreset = "ascii";
         statusLine = {
           preset = "default";
           transparent = true;
+          separator = "slash";
         };
+        theme.dark = "dark-github";
         images.blockImages = true;
         secrets.enabled = true;
       };
