@@ -127,3 +127,19 @@ fetch.url = "https://updatecdn.meeting.qq.com/cos/$ver.publish.x86_64.officialwe
 [zotero]
 src.github_tag = "zotero/zotero"
 fetch.url = "https://download.zotero.org/client/release/$ver/Zotero-$ver.dmg"
+
+# Winc publishes the current version in one Sparkle appcast per OS/architecture.
+[winc-linux-x64]
+src.webpage = "https://winc.si/releases/appcast-linux.xml"
+src.regex = '<sparkle:version>([0-9][0-9A-Za-z.+-]*)</sparkle:version>'
+fetch.url = "https://winc.si/releases/Winc-$ver-linux-x64.deb"
+
+[winc-linux-arm64]
+src.webpage = "https://winc.si/releases/appcast-linux-arm64.xml"
+src.regex = '<sparkle:version>([0-9][0-9A-Za-z.+-]*)</sparkle:version>'
+fetch.url = "https://winc.si/releases/Winc-$ver-linux-arm64.deb"
+
+[winc-macos-arm64]
+src.webpage = "https://winc.si/releases/appcast-macos-arm64.xml"
+src.regex = '<sparkle:version>([0-9][0-9A-Za-z.+-]*)</sparkle:version>'
+fetch.url = "https://winc.si/releases/Winc-$ver-macos-arm64.dmg"

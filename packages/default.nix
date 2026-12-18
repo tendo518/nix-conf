@@ -56,4 +56,16 @@ builtins.mapAttrs (
       {
         openlogi = call final ./openlogi.nix;
       };
+
+  winc =
+    final: prev:
+    prev.lib.optionalAttrs
+      (builtins.elem prev.stdenv.hostPlatform.system [
+        "aarch64-darwin"
+        "aarch64-linux"
+        "x86_64-linux"
+      ])
+      {
+        winc = call final ./winc.nix;
+      };
 }

@@ -190,6 +190,30 @@
       sha256 = "sha256-+wOQPHxpHZrCd7iPtvat5sc+d8ULdtlofyPuAFcS7AM=";
     };
   };
+  winc-linux-arm64 = {
+    pname = "winc-linux-arm64";
+    version = "0.3.601";
+    src = fetchurl {
+      url = "https://winc.si/releases/Winc-0.3.601-linux-arm64.deb";
+      sha256 = "sha256-6mgboEkuGvwYRV2iQxC4PFuEEIPgZhdlCfSCZgM+e3o=";
+    };
+  };
+  winc-linux-x64 = {
+    pname = "winc-linux-x64";
+    version = "0.3.601";
+    src = fetchurl {
+      url = "https://winc.si/releases/Winc-0.3.601-linux-x64.deb";
+      sha256 = "sha256-oAX6JHtSu66C09Kv7ASU4MYLLYORWouY6mrJvEKnrx8=";
+    };
+  };
+  winc-macos-arm64 = {
+    pname = "winc-macos-arm64";
+    version = "0.3.601";
+    src = fetchurl {
+      url = "https://winc.si/releases/Winc-0.3.601-macos-arm64.dmg";
+      sha256 = "sha256-qW7mX0X0iYiOAYpaXv74cO5PYp/KXxY+4XU+MpsnW9o=";
+    };
+  };
   zotero = {
     pname = "zotero";
     version = "10.0.10";

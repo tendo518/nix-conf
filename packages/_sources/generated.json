@@ -341,6 +341,51 @@
         },
         "version": "8.2.70_930"
     },
+    "winc-linux-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-linux-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6mgboEkuGvwYRV2iQxC4PFuEEIPgZhdlCfSCZgM+e3o=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.601-linux-arm64.deb"
+        },
+        "version": "0.3.601"
+    },
+    "winc-linux-x64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-linux-x64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-oAX6JHtSu66C09Kv7ASU4MYLLYORWouY6mrJvEKnrx8=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.601-linux-x64.deb"
+        },
+        "version": "0.3.601"
+    },
+    "winc-macos-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-macos-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-qW7mX0X0iYiOAYpaXv74cO5PYp/KXxY+4XU+MpsnW9o=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.601-macos-arm64.dmg"
+        },
+        "version": "0.3.601"
+    },
     "zotero": {
         "cargoLock": null,
         "date": null,
