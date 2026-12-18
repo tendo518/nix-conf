@@ -192,26 +192,26 @@
   };
   winc-linux-arm64 = {
     pname = "winc-linux-arm64";
-    version = "0.3.601";
+    version = "0.3.798";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.601-linux-arm64.deb";
-      sha256 = "sha256-6mgboEkuGvwYRV2iQxC4PFuEEIPgZhdlCfSCZgM+e3o=";
+      url = "https://winc.si/releases/Winc-0.3.798-linux-arm64.deb";
+      sha256 = "sha256-6vrx0s2C3lf78jYVI+BEGOHRV+T6jbXLlr2svYTdh2w=";
     };
   };
   winc-linux-x64 = {
     pname = "winc-linux-x64";
-    version = "0.3.601";
+    version = "0.3.798";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.601-linux-x64.deb";
-      sha256 = "sha256-oAX6JHtSu66C09Kv7ASU4MYLLYORWouY6mrJvEKnrx8=";
+      url = "https://winc.si/releases/Winc-0.3.798-linux-x64.deb";
+      sha256 = "sha256-xqbS5uH6xoKpB/FukaVncHRW7Xll2WfCqGakw+61+3Y=";
     };
   };
   winc-macos-arm64 = {
     pname = "winc-macos-arm64";
-    version = "0.3.601";
+    version = "0.3.798";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.601-macos-arm64.dmg";
-      sha256 = "sha256-qW7mX0X0iYiOAYpaXv74cO5PYp/KXxY+4XU+MpsnW9o=";
+      url = "https://winc.si/releases/Winc-0.3.798-macos-arm64.dmg";
+      sha256 = "sha256-vlg6Hm6dRG0Pz+qRZoGX9D9V4kaQMGxFKho78N3+bgk=";
     };
   };
   zotero = {
