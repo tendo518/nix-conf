@@ -37,7 +37,8 @@ _: {
       ];
 
       # nix-darwin removes write bits during application sync. Recheck these paths
-      # if an update moves the helper to @oai/sky/bin/mac/normal or relocates openai-bundled.
+      # if an update moves the helper to @oai/sky/bin/mac/normal or relocates
+      # openai-bundled or Skydive.app.
       system.activationScripts.applications.text = lib.mkAfter ''
         chatgpt_resources="/Applications/Nix Apps/ChatGPT.app/Contents/Resources"
 
@@ -45,6 +46,13 @@ _: {
         chatgpt_helper="$chatgpt_resources/cua_node/lib/node_modules/@oai/sky/Codex Computer Use.app"
         if [[ -d "$chatgpt_helper" && "$(cd "$chatgpt_helper" && pwd -P)" == "$chatgpt_helper" ]]; then
           /bin/chmod u+w "$chatgpt_helper"
+        fi
+
+        # ChatGPT stages Skydive.app for ~/.codex/skydive the same way. The moved
+        # directory itself needs write permission for the cross-directory rename.
+        chatgpt_skydive="$chatgpt_resources/Skydive.app"
+        if [[ -d "$chatgpt_skydive" && "$(cd "$chatgpt_skydive" && pwd -P)" == "$chatgpt_skydive" ]]; then
+          /bin/chmod u+w "$chatgpt_skydive"
         fi
 
         # ChatGPT rewrites plugin manifests and prunes skills in its staging copy.
