@@ -1,0 +1,404 @@
+{
+    "coteditor": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "coteditor",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ZmXmcPqrpcJGzmAyQPZdUFN7RbGEFUvZxkC97fE4Ka4=",
+            "type": "url",
+            "url": "https://github.com/coteditor/CotEditor/releases/download/7.2.1/CotEditor_7.2.1.dmg"
+        },
+        "version": "7.2.1"
+    },
+    "deepseek-harness": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "deepseek-harness",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-9HHZiysVaOE0/lk1EOjTy+wNJmIc6uakfHzN0J7N/vI=",
+            "type": "url",
+            "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.4-mac-arm64.zip"
+        },
+        "version": "0.3.0-rc.4"
+    },
+    "dsh-desktop-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "dsh-desktop-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-4g7L/QrA8BjoKoRDzdjB4AZqG0RyvbHHBWbNYIzaGg8=",
+            "type": "url",
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-amd64.deb"
+        },
+        "version": "2.0.29-next"
+    },
+    "dsh-desktop-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "dsh-desktop-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Yxn+3e80loFXaosysETuyAd3NeOzzsvsdvOwYkUUqDk=",
+            "type": "url",
+            "url": "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-arm64.deb"
+        },
+        "version": "2.0.29-next"
+    },
+    "fcitx5-macos": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fcitx5-macos",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-3yFFdYUxlk2CVepDs0CTjqNVVHGSF/8wZVcmMRrqdII=",
+            "type": "url",
+            "url": "https://github.com/fcitx/fcitx5-macos/releases/download/0.4.2/Fcitx5-arm64.tar.bz2"
+        },
+        "version": "0.4.2"
+    },
+    "fcitx5-rime-data": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fcitx5-rime-data",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-5ngjF2NNYqkcvtrJ1qsW8czVloJU7wrifuvPwHvgVj4=",
+            "type": "url",
+            "url": "https://github.com/fcitx-contrib/fcitx5-plugins/releases/download/macos-0.4.2/rime-any.tar.bz2"
+        },
+        "version": "0.4.2"
+    },
+    "fcitx5-rime-native": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "fcitx5-rime-native",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-RG7Baarrkkxgrbm3XTvOcGYCAxc8SNfZKwNYKUBEm7I=",
+            "type": "url",
+            "url": "https://github.com/fcitx-contrib/fcitx5-plugins/releases/download/macos-0.4.2/rime-arm64.tar.bz2"
+        },
+        "version": "0.4.2"
+    },
+    "flclash-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flclash-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-971bB7hjx1BlZgPshYMPOo0Diad53ixb269BUrPM5Ag=",
+            "type": "url",
+            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-amd64.dmg"
+        },
+        "version": "0.9.6"
+    },
+    "flclash-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "flclash-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ylfyXy8k9cWhiRlRIEp6sbQcRna4Md3tqOjSfwqhqJk=",
+            "type": "url",
+            "url": "https://github.com/chen08209/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-arm64.dmg"
+        },
+        "version": "0.9.6"
+    },
+    "gwfox": {
+        "cargoLock": null,
+        "date": "2026-12-08",
+        "extract": null,
+        "name": "gwfox",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "akkva",
+            "repo": "gwfox",
+            "rev": "312abf3f1fa61a0e941687d9895abc5bc1e14b23",
+            "sha256": "sha256-44sf7bj9y5OL+E0F19Dm9Jub1W0rwEDtCqekUFEqHMQ=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "312abf3f1fa61a0e941687d9895abc5bc1e14b23"
+    },
+    "gwfox-t": {
+        "cargoLock": null,
+        "date": "2026-12-08",
+        "extract": null,
+        "name": "gwfox-t",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "akkva",
+            "repo": "GWfox-T",
+            "rev": "be5469c09579865a1124b6da80e95b0f3d249ad9",
+            "sha256": "sha256-wAvO8xiy8/VFfL99HpbJCNldVQdMkaOSDoWtSkScezU=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "be5469c09579865a1124b6da80e95b0f3d249ad9"
+    },
+    "keepingyouawake": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "keepingyouawake",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-gAGhSbRJDACP2sGYmLzpkC1RbEqmQSp+sPmjdEOxXGs=",
+            "type": "url",
+            "url": "https://github.com/newmarcel/KeepingYouAwake/releases/download/1.6.8/KeepingYouAwake-1.6.8.zip"
+        },
+        "version": "1.6.8"
+    },
+    "magpie-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "magpie-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-bTSry1ZQzJ9NFLvgqYsxeUynVpb0wF7JhZJpQIU3JDk=",
+            "type": "url",
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-darwin-arm64.dmg"
+        },
+        "version": "0.1.6157"
+    },
+    "magpie-cli-linux-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "magpie-cli-linux-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-m+q+ZI3l10O+xPlVcq/RX869fGjjTiwNbNaahg+gLhE=",
+            "type": "url",
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-amd64"
+        },
+        "version": "0.1.6157"
+    },
+    "magpie-cli-linux-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "magpie-cli-linux-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-ieNGItnj14ytaAz0vTXaiBYhueLTwS5ykIoVXT5OVsM=",
+            "type": "url",
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-arm64"
+        },
+        "version": "0.1.6157"
+    },
+    "openlogi-linux-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-linux-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-pT1IW6Jdsdxxw9Sfgu7gzpuotEnwWlDxEIlbMQ7yzvs=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb"
+        },
+        "version": "0.9.0"
+    },
+    "openlogi-linux-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-linux-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-XMaPAmvPd5HcRZOZISAXsXacO15oH5ZWGmRQ2fIXJIw=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-arm64.deb"
+        },
+        "version": "0.9.0"
+    },
+    "openlogi-macos-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "openlogi-macos-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-MItnbZS+SMilX0lTzYFpmUXQ2HQNoGiB2Yap8omDcBI=",
+            "type": "url",
+            "url": "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg"
+        },
+        "version": "0.9.0"
+    },
+    "tailscale-standalone": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tailscale-standalone",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-94D7NE2Whn/qW6iAI3xjJ0hFSxANE6wP6Hhdf+22hZ0=",
+            "type": "url",
+            "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg"
+        },
+        "version": "1.106.7"
+    },
+    "tencent-meeting-amd64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tencent-meeting-amd64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-oy9xbmX4wDc6rH4VWT9B5RiI30iTbRXotStx9zKdEYM=",
+            "type": "url",
+            "url": "https://updatecdn.meeting.qq.com/cos/b290fe4ddc0fee50c5b235ed79e73dbb/TencentMeeting_0300000000_3.50.0.440.publish.x86_64.officialwebsite.dmg"
+        },
+        "version": "b290fe4ddc0fee50c5b235ed79e73dbb/TencentMeeting_0300000000_3.50.0.440"
+    },
+    "tencent-meeting-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "tencent-meeting-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-AtbwX7jn7phA+sErAdPkqF3dB9B87dZhGTTKtixJQ4o=",
+            "type": "url",
+            "url": "https://updatecdn.meeting.qq.com/cos/56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440.publish.arm64.officialwebsite.dmg"
+        },
+        "version": "56832c6f3b6245f9827f9ca0c8c296ec/TencentMeeting_0300000000_3.50.0.440"
+    },
+    "ticktick": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "ticktick",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-+wOQPHxpHZrCd7iPtvat5sc+d8ULdtlofyPuAFcS7AM=",
+            "type": "url",
+            "url": "https://download.ticktick.app/download/mac/TickTick_8.2.70_930.dmg"
+        },
+        "version": "8.2.70_930"
+    },
+    "winc-linux-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-linux-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-6vrx0s2C3lf78jYVI+BEGOHRV+T6jbXLlr2svYTdh2w=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.798-linux-arm64.deb"
+        },
+        "version": "0.3.798"
+    },
+    "winc-linux-x64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-linux-x64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-xqbS5uH6xoKpB/FukaVncHRW7Xll2WfCqGakw+61+3Y=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.798-linux-x64.deb"
+        },
+        "version": "0.3.798"
+    },
+    "winc-macos-arm64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "winc-macos-arm64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-vlg6Hm6dRG0Pz+qRZoGX9D9V4kaQMGxFKho78N3+bgk=",
+            "type": "url",
+            "url": "https://winc.si/releases/Winc-0.3.798-macos-arm64.dmg"
+        },
+        "version": "0.3.798"
+    },
+    "zotero": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "zotero",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-RoXLrohEFjntPyqN1ZjmMfO02ex870RY8aVyW5Ft9ME=",
+            "type": "url",
+            "url": "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg"
+        },
+        "version": "10.0.10"
+    }
+}
