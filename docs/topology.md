@@ -8,8 +8,8 @@ approvals, DNS and access policies must be checked on the relevant systems.
 The five [host declarations](../hosts) select their operating system, user
 and modules. [SSH client settings](../modules/network/ssh/client.nix) include
 the agenix-managed `~/.ssh/ssh-hosts.conf`. Edit `secrets/ssh-hosts.age` to
-change aliases. Fish suggests `<host>.tailnet` from the live Tailscale peer
-list. A completion alone does not guarantee that an SSH entry exists.
+change aliases. Fish's built-in SSH completion suggests these aliases even
+when the corresponding hosts are offline.
 
 ## Enrollment and deployment
 

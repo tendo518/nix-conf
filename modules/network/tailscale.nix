@@ -50,22 +50,9 @@
       };
     };
 
-  flake.modules.home."network/tailscale" =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      programs.fish.shellAbbrs.ts = "tailscale";
-      programs.fish.functions.__fish_tailscale_ssh_hosts = lib.mkIf config.programs.ssh.enable ''
-        command tailscale status --json 2>/dev/null | ${pkgs.jq}/bin/jq -r '.Peer[]? | select(.Online == true) | "\(.HostName).tailnet"'
-      '';
-      programs.fish.interactiveShellInit = lib.mkIf config.programs.ssh.enable ''
-        complete -c ssh -k -f -a '(__fish_tailscale_ssh_hosts)'
-      '';
-    };
+  flake.modules.home."network/tailscale" = {
+    programs.fish.shellAbbrs.ts = "tailscale";
+  };
 
   flake.modules.homeNixOS."network/tailscale" =
     {
