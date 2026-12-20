@@ -5,9 +5,10 @@ let
       material-design-icons
       noto-fonts
       noto-fonts-color-emoji
-      # Typst < 0.15 ignored weight changes in variable fonts (typst/typst#185).
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
+      # Keep static CJK fonts because some desktop apps treat variable-font Thin as Regular.
+      # Typst < 0.15 also ignored weight changes in variable fonts (typst/typst#185).
+      noto-fonts-cjk-sans-static
+      noto-fonts-cjk-serif-static
       font-awesome
       sarasa-gothic
       lxgw-wenkai
