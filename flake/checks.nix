@@ -39,6 +39,18 @@
           grep -Fxq 'model: one' settings.yml
           touch "$out"
         '';
+
+        agent-llm-router-models =
+          pkgs.runCommand "check-agent-llm-router-models"
+            {
+              nativeBuildInputs = [
+                (pkgs.python3.withPackages (p: with p; [ ruamel-yaml ]))
+              ];
+            }
+            ''
+              python3 ${../modules/agents/_llm_router_models_test.py} ${../modules/agents/_llm_router_models.py}
+              touch "$out"
+            '';
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         mihomo-ctl = pkgs.runCommand "check-mihomo-ctl" { } ''

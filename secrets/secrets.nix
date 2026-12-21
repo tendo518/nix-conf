@@ -27,4 +27,5 @@ in
   ];
   "github-nix-token.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "ssh-hosts.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
+  "llm-router-api-key.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
 }

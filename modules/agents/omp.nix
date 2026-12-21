@@ -93,7 +93,7 @@
     {
       home.packages = [ pkgs.llm-agents.omp ];
 
-      # models.yml and modelRoles are injected by Magpie.
+      # models.yml and modelRoles are managed by the llm-router sync.
       home.activation.setupOmpConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${import ./_merge-settings.nix pkgs} "$HOME/.omp/agent/config.yml" ${configDefaults}
       '';

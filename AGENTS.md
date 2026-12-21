@@ -72,7 +72,7 @@ Key features:
 - **Disk management** via `disko` (declarative partitioning)
 - **Secure boot** via `lanzaboote` (NixOS only)
 - **Custom overlays** (`llm-agents` AI tools, pinned package builds from `packages/`)
-- **LLM agent tooling** via `numtide/llm-agents.nix` (`modules/agents/` and Magpie)
+- **LLM agent tooling** via `numtide/llm-agents.nix` (`modules/agents/` and its LLM router)
 
 ## Core Architecture
 
