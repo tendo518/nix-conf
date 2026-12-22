@@ -80,27 +80,27 @@
   };
   gwfox = {
     pname = "gwfox";
-    version = "312abf3f1fa61a0e941687d9895abc5bc1e14b23";
+    version = "d53f8abb9e05d2826b37b7dab2c883ab1ee1e5bb";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "gwfox";
-      rev = "312abf3f1fa61a0e941687d9895abc5bc1e14b23";
+      rev = "d53f8abb9e05d2826b37b7dab2c883ab1ee1e5bb";
       fetchSubmodules = false;
-      sha256 = "sha256-44sf7bj9y5OL+E0F19Dm9Jub1W0rwEDtCqekUFEqHMQ=";
+      sha256 = "sha256-Uo6lY6PswxIlIYS7Ff5/J4aObyVgBX/rZ5IFAyaiuGQ=";
     };
-    date = "2026-12-08";
+    date = "2026-12-21";
   };
   gwfox-t = {
     pname = "gwfox-t";
-    version = "be5469c09579865a1124b6da80e95b0f3d249ad9";
+    version = "b040567b70a334e59fa27ee276ea76195c8619aa";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "GWfox-T";
-      rev = "be5469c09579865a1124b6da80e95b0f3d249ad9";
+      rev = "b040567b70a334e59fa27ee276ea76195c8619aa";
       fetchSubmodules = false;
-      sha256 = "sha256-wAvO8xiy8/VFfL99HpbJCNldVQdMkaOSDoWtSkScezU=";
+      sha256 = "sha256-uXwhMvWQcEtAzGGdlr8hM2lTb85B2xvoyTvvFMcAlU4=";
     };
-    date = "2026-12-08";
+    date = "2026-12-21";
   };
   keepingyouawake = {
     pname = "keepingyouawake";
@@ -112,26 +112,26 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.6157";
+    version = "0.1.6651";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-bTSry1ZQzJ9NFLvgqYsxeUynVpb0wF7JhZJpQIU3JDk=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6651/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-nwlpixth+F+KwV45qVg3+dpnQlOp2RkvwWw/ZS0ekqM=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.6157";
+    version = "0.1.6651";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-amd64";
-      sha256 = "sha256-m+q+ZI3l10O+xPlVcq/RX869fGjjTiwNbNaahg+gLhE=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6651/magpie-cli-linux-amd64";
+      sha256 = "sha256-2o/BNkYAcjQVxhA5MqCrt4tapiO36utVmA6Kb/GTvXI=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.6157";
+    version = "0.1.6651";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-cli-linux-arm64";
-      sha256 = "sha256-ieNGItnj14ytaAz0vTXaiBYhueLTwS5ykIoVXT5OVsM=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.6651/magpie-cli-linux-arm64";
+      sha256 = "sha256-Fl6Al1eTwmx/DQf3JeKmqCPnm70DOhDDu5RlbOuzlzM=";
     };
   };
   openlogi-linux-amd64 = {
@@ -192,26 +192,26 @@
   };
   winc-linux-arm64 = {
     pname = "winc-linux-arm64";
-    version = "0.3.978";
+    version = "0.3.1030";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.978-linux-arm64.deb";
-      sha256 = "sha256-eXzKfPTCIvqJ5e9q3Fct2+YDIoo/JOUKdUDtSwLFhvY=";
+      url = "https://winc.si/releases/Winc-0.3.1030-linux-arm64.deb";
+      sha256 = "sha256-2LUVyNPuBQQWIatQCB+ssU4IDCzhIF8ZujqWRdImr8w=";
     };
   };
   winc-linux-x64 = {
     pname = "winc-linux-x64";
-    version = "0.3.978";
+    version = "0.3.1030";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.978-linux-x64.deb";
-      sha256 = "sha256-S69y1FWUhPCOqodxHkt2rKoZ8DrvS+8a5cD1fpLc7eU=";
+      url = "https://winc.si/releases/Winc-0.3.1030-linux-x64.deb";
+      sha256 = "sha256-071xUvAqCVmR6C9MLl006e6ah+T3Leqix1vZLuk+bv0=";
     };
   };
   winc-macos-arm64 = {
     pname = "winc-macos-arm64";
-    version = "0.3.978";
+    version = "0.3.1030";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.3.978-macos-arm64.dmg";
-      sha256 = "sha256-izC6XBPEemt14eJlu6V04w6OiKG7+Su+TorzbzSSrnY=";
+      url = "https://winc.si/releases/Winc-0.3.1030-macos-arm64.dmg";
+      sha256 = "sha256-Fr0/N7dg6I/7mfdAzoN4FhPwwXo3fMjcTJVYUbTMZyM=";
     };
   };
   zotero = {
