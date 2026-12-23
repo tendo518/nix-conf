@@ -16,10 +16,10 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.3.0-rc.4";
+    version = "0.3.0-rc.5";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.4-mac-arm64.zip";
-      sha256 = "sha256-9HHZiysVaOE0/lk1EOjTy+wNJmIc6uakfHzN0J7N/vI=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.5-mac-arm64.zip";
+      sha256 = "sha256-tFvcVwwrIpZDnNKNioIzNnV4zWHChdbrXzyLXupYUIo=";
     };
   };
   dsh-desktop-amd64 = {
