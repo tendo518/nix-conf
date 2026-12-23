@@ -31,8 +31,17 @@ _: {
     };
 
   flake.modules.home."hosts/laptop-solar-modoka" =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
-      home.packages = [ pkgs.winc ];
+      home.packages = [
+        pkgs.winc
+        # Launch the stable Home Manager copy so Dock associates the process
+        # with the app bundle pinned there.
+        (lib.hiPrio (
+          pkgs.writeShellScriptBin "winc" ''
+            exec "$HOME/Applications/Home Manager Apps/winc.app/Contents/MacOS/winc" "$@"
+          ''
+        ))
+      ];
     };
 }
