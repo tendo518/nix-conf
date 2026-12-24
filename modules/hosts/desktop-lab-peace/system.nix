@@ -67,10 +67,4 @@
         automountConfig.TimeoutIdleSec = "600";
       }) autoMountedShares;
     };
-
-  flake.modules.home."hosts/desktop-lab-peace/system" =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.winc ];
-    };
 }

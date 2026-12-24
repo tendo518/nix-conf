@@ -62,10 +62,4 @@
         zathura
       ];
     };
-
-  flake.modules.home."hosts/laptop-solar-chiyoko/system" =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.winc ];
-    };
 }

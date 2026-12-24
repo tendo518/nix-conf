@@ -83,10 +83,4 @@
         automountConfig.TimeoutIdleSec = "600";
       }) autoMountedShares;
     };
-
-  flake.modules.home."hosts/desktop-home-saki/system" =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.winc ];
-    };
 }
