@@ -26,6 +26,7 @@
       "apps/yazi"
 
       "network/tailscale"
+      "network/mihomo"
 
       "hosts/server-lab-sardine"
     ];

@@ -27,9 +27,10 @@ _: {
       # stream, then bind all interfaces; access is restricted by the firewall.
       systemd.sockets.cockpit.listenStreams = lib.mkForce [
         "" # reset the upstream unit's ListenStream=9090 before adding ours
-        "0.0.0.0:9090"
+        # 9090 belongs to Mihomo's external controller.
+        "0.0.0.0:9091"
       ];
-      networking.firewall.interfaces.lan0.allowedTCPPorts = [ 9090 ];
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9090 ];
+      networking.firewall.interfaces.lan0.allowedTCPPorts = [ 9091 ];
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 9091 ];
     };
 }

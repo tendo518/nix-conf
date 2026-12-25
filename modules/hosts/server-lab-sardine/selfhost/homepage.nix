@@ -47,10 +47,10 @@ _: {
             }
             {
               Cockpit = {
-                href = "https://192.168.11.1:9090";
+                href = "https://192.168.11.1:9091";
                 description = "System and virtual machine console";
                 icon = "🖥️";
-                siteMonitor = "https://192.168.11.1:9090";
+                siteMonitor = "https://192.168.11.1:9091";
               };
             }
             {
