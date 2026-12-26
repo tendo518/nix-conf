@@ -51,6 +51,13 @@ def _price(value):
         return 0
 
 
+def _output_within(context, output):
+    """Clamp a reply limit to the context window, as Magpie does."""
+    if context > 0 and output > context:
+        return context
+    return output
+
+
 def normalize(model):
     """The fields the agents need, from one upstream router /v1/models entry."""
     if not isinstance(model, dict):
@@ -214,7 +221,7 @@ def pi_provider(config, models):
         if model["context"]:
             entry["contextWindow"] = model["context"]
         if model["output"]:
-            entry["maxTokens"] = model["output"]
+            entry["maxTokens"] = _output_within(model["context"], model["output"])
         entry["input"] = model["input"]
         levels = pi_levels(model["efforts"])
         if levels is not None:
@@ -264,11 +271,15 @@ def omp_provider(config, models):
         entry = {
             "id": model["id"],
             "name": model["name"],
-            "contextWindow": model["context"],
-            "maxTokens": model["output"],
             "input": model["input"],
             "reasoning": model["reasoning"],
         }
+        # OMP rejects non-positive limits, while the router reports unknown
+        # context/output sizes as zero. Omit the limit so OMP's default applies.
+        if model["context"]:
+            entry["contextWindow"] = model["context"]
+        if model["output"]:
+            entry["maxTokens"] = _output_within(model["context"], model["output"])
         if model["efforts"]:
             efforts = [level for level in EFFORTS if level in model["efforts"]]
             entry["thinking"] = {"mode": "effort", "efforts": efforts}
@@ -483,6 +494,10 @@ def codex_profile(config, default_model, token):
         # The upstream router does not advertise service tiers; override a
         # top-level fast/priority setting so Codex does not warn for each model.
         'service_tier = "default"',
+        # codex_apps is a host-owned MCP server with a fixed 30 second startup
+        # timeout. It is rejected if overridden in mcp_servers, so disable the
+        # ChatGPT Apps feature for this profile instead of waiting for it.
+        "features.apps = false",
     ]
     if effort:
         # Not in Magpie's put(): the base config has its own effort

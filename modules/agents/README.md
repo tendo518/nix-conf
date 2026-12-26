@@ -59,6 +59,9 @@ integration used for its own provider:
 - OMP: `providers.llm-router` in `~/.omp/agent/models.yml`, plus
   `modelRoles.default` while the default is its own (a valid picked model is
   kept). The old `magpie` provider and roles naming it are removed/moved.
+  Models with no known context window or output limit omit those fields,
+  because OMP rejects non-positive values. A reply limit greater than the
+  context window is clamped to the window, as Magpie does.
 - Claude Code: `env`, `model` and `modelPicker` in `~/.claude/settings.json`.
   Rows of its model picker end in "via llm-router"; other rows are kept.
 - Codex: its own profile files `~/.config/codex/llm-router.config.toml` and
@@ -66,7 +69,10 @@ integration used for its own provider:
   modified. The profile's provider and model catalog are rewritten as the
   router's list changes. The profile sets `service_tier = "default"` so a
   top-level `fast` setting is not warned about for router models, which do
-  not advertise that tier.
+  not advertise that tier. It also disables ChatGPT Apps (`features.apps =
+  false`) so `codex-llm` does not stall on the host-owned `codex_apps` MCP
+  server, which has a fixed 30 second startup timeout and rejects a
+  transport-less `[mcp_servers.codex_apps]` override.
 - DeepSeek Harness: `llm-pi-ai`'s `providers.llm-router` and the `agent-default-model`
   entry in every `~/.dsh/profiles/<name>/cordis.patch.yml`. The key is written as
   `LLM_ROUTER_GATEWAY_KEY` in `~/.dsh/.env` and `~/.dsh/.credentials.yaml`;

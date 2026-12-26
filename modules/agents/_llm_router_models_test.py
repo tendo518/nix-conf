@@ -206,6 +206,7 @@ class MergeTests(unittest.TestCase):
 
         profile = tomllib.loads((self.root / "codex" / "llm-router.config.toml").read_text())
         self.assertEqual(profile["service_tier"], "default")
+        self.assertFalse(profile["features"]["apps"])
         # config.toml is never touched: only the profile files are written.
         self.assertFalse((self.root / "codex" / "config.toml").exists())
 
@@ -311,6 +312,40 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(settings["theme"], "dark")
         self.assertEqual(settings["modelRoles"]["default"], "llm-router/" + RAW["id"])
         self.assertEqual(settings["modelRoles"]["fast"], "other/m")
+
+    def test_omp_omits_unknown_model_limits(self):
+        self.models = [
+            models.normalize({"id": "auto"}),
+            models.normalize({"id": "decision", "context_window": 268288}),
+        ]
+        models.sync_omp(self.config, self.models, None)
+        from ruamel.yaml import YAML
+
+        parsed = YAML().load((self.root / "omp-models.yml").read_text())
+        entries = parsed["providers"]["llm-router"]["models"]
+        self.assertNotIn("contextWindow", entries[0])
+        self.assertNotIn("maxTokens", entries[0])
+        self.assertEqual(entries[1]["contextWindow"], 268288)
+        self.assertNotIn("maxTokens", entries[1])
+
+    def test_model_output_is_clamped_to_context_window(self):
+        self.models = [
+            models.normalize(
+                {"id": "wide-output", "context_window": 64000, "max_output_tokens": 128000}
+            )
+        ]
+        models.sync_pi(self.config, self.models, None)
+        models.sync_omp(self.config, self.models, None)
+        from ruamel.yaml import YAML
+
+        pi = json.loads((self.root / "pi-models.json").read_text())
+        pi_entry = pi["providers"]["llm-router"]["models"][0]
+        self.assertEqual(pi_entry["contextWindow"], 64000)
+        self.assertEqual(pi_entry["maxTokens"], 64000)
+        omp = YAML().load((self.root / "omp-models.yml").read_text())
+        omp_entry = omp["providers"]["llm-router"]["models"][0]
+        self.assertEqual(omp_entry["contextWindow"], 64000)
+        self.assertEqual(omp_entry["maxTokens"], 64000)
 
     def test_second_sync_is_idempotent(self):
         self.sync_all()
