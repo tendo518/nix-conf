@@ -16,9 +16,11 @@
         marketplace.autoUpdate = "off";
         model.loopGuard.enabled = true;
         retry.maxRetries = 5;
-        # OMP defaults to auto-approving every tool when this is unset.
-        tools.approvalMode = "always-ask";
-        bash.gitGuard = true;
+        tools = {
+          approvalMode = "yolo";
+          approvalKeys = "default";
+        };
+        bash.gitGuard = false;
         providers = {
           streamFirstEventTimeoutSeconds = 120;
           streamIdleTimeoutSeconds = 300;
@@ -36,6 +38,7 @@
           requestTimeout = 20;
         };
         edit.autoRepair.enabled = true;
+        edit.mode = "sloppy";
         task = {
           enableLsp = true;
           maxConcurrency = 8;
@@ -58,34 +61,60 @@
         memory.backend = "off";
         tui = {
           imeSafeCursor = true;
-          screen = "inline";
+          screen = "fullscreen";
           textSizing = true;
           codeFrame = true;
-          tight = true;
+          tight = false;
           motion = "full";
         };
         terminal.showProgress = true;
         composer = {
           tokenRate = true;
           providerIcon = false;
-          shape = "pi";
+          shape = "claude";
+          bar = [
+            "mode"
+            "path"
+            "git"
+            "stream"
+            "cost"
+            "token_total"
+          ];
         };
         display = {
-          showTokenUsage = true;
-          showTurnTime = true;
           cacheMissMarker = true;
           subagentLivePreview = true;
+          usage.items = [
+            "turn.time"
+            "turn.tokens"
+            "turn.cost"
+            "request.stamp"
+            "request.input"
+            "request.output"
+            "request.cache"
+            "request.ttft"
+            "request.rate"
+            "request.delta"
+          ];
         };
         error.notify = "on";
-        symbolPreset = "ascii";
+        symbolPreset = "nerd";
         statusLine = {
           preset = "default";
           transparent = true;
-          separator = "slash";
+          separator = "powerline-thin";
+          compactThinkingLevel = true;
+          showHookStatus = true;
         };
-        theme.dark = "dark-github";
+        theme.dark = "dark";
         images.blockImages = true;
         secrets.enabled = true;
+        toolInterceptor.enabled = false;
+        astGrep.enabled = true;
+        todo.reminders = false;
+        colorBlindMode = false;
+        steeringTarget = "steer";
+        interruptMode = "wait";
       };
 
       configDefaults = pkgs.writeText "omp-settings.json" configJson;

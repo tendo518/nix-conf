@@ -25,10 +25,18 @@
         quietStartup = true;
         enableInstallTelemetry = false;
         retry.provider.maxRetries = 0;
-        theme = "dark";
+        theme = "system";
         hideThinkingBlock = true;
         tuiMode = "fullscreen";
         fullscreenWheelScrollLines = "auto";
+        fullscreenExitOutput = "resume-hint";
+        showHardwareCursor = true;
+        collapseChangelog = true;
+        markdown = {
+          showLinkUrls = true;
+          mermaid = "off";
+        };
+        followUpMode = "one-at-a-time";
         terminal.showTerminalProgress = true;
       };
 

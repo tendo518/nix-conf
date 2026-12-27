@@ -14,9 +14,7 @@ Home Manager merges the declared preferences into four writable files.
 | Pi | `~/.pi/agent/settings.json` |
 | OMP | `~/.omp/agent/config.yml` |
 
-OMP uses `always-ask` so writes and command execution require approval by
-default. Removing the setting would keep old values on existing machines and
-allow automatic approval on new ones.
+OMP uses `yolo`, so writes and command execution are auto-approved.
 
 Before switching from a generation that overwrites settings, keep a private
 backup of these files and `~/.config/codex/codex-*.config.toml` outside
