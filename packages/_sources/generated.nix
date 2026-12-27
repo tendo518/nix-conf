@@ -16,10 +16,10 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.3.0-rc.5";
+    version = "0.4.0-rc.1";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.5-mac-arm64.zip";
-      sha256 = "sha256-tFvcVwwrIpZDnNKNioIzNnV4zWHChdbrXzyLXupYUIo=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.4.0-rc.1-mac-arm64.zip";
+      sha256 = "sha256-IqMu7gLU1hxNU0naFdlwHq6Eld6FpJlckJAZWsxeOhk=";
     };
   };
   dsh-desktop-amd64 = {
@@ -216,10 +216,10 @@
   };
   zotero = {
     pname = "zotero";
-    version = "10.0.10";
+    version = "11.0";
     src = fetchurl {
-      url = "https://download.zotero.org/client/release/10.0.10/Zotero-10.0.10.dmg";
-      sha256 = "sha256-RoXLrohEFjntPyqN1ZjmMfO02ex870RY8aVyW5Ft9ME=";
+      url = "https://download.zotero.org/client/release/11.0/Zotero-11.0.dmg";
+      sha256 = "sha256-X5rdo8uqBoVxPXQIoDMoqlOVtuYeTfp8BVPoJ2RXSyI=";
     };
   };
 }
