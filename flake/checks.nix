@@ -44,7 +44,10 @@
           pkgs.runCommand "check-agent-llm-router-models"
             {
               nativeBuildInputs = [
-                (pkgs.python3.withPackages (p: with p; [ ruamel-yaml ]))
+                (pkgs.python3.withPackages (p: [
+                  p.ruamel-yaml
+                  p.tomlkit
+                ]))
               ];
             }
             ''
