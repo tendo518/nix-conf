@@ -14,5 +14,12 @@ in
     llm-agents = final: _prev: {
       llm-agents = inputs.llm-agents.packages.${final.stdenv.hostPlatform.system};
     };
+
+    # pr-tracker: nixpkgs#607145 target=nixos-unstable package=qq
+    qq = final: prev: prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
+      qq = prev.qq.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.nettle_3 ];
+      });
+    };
   };
 }
