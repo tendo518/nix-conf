@@ -88,27 +88,27 @@
   };
   gwfox = {
     pname = "gwfox";
-    version = "d53f8abb9e05d2826b37b7dab2c883ab1ee1e5bb";
+    version = "12b72e33fcee9f307ca5cb369e28f061d9073642";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "gwfox";
-      rev = "d53f8abb9e05d2826b37b7dab2c883ab1ee1e5bb";
+      rev = "12b72e33fcee9f307ca5cb369e28f061d9073642";
       fetchSubmodules = false;
-      sha256 = "sha256-Uo6lY6PswxIlIYS7Ff5/J4aObyVgBX/rZ5IFAyaiuGQ=";
+      sha256 = "sha256-RKIidxjyEYu0X3QfQNsikOLDx6s55B0ygCMMFYCQr34=";
     };
-    date = "2026-12-21";
+    date = "2026-12-28";
   };
   gwfox-t = {
     pname = "gwfox-t";
-    version = "b040567b70a334e59fa27ee276ea76195c8619aa";
+    version = "453062f997f4488a8ba0799dca2d87e0bf6da962";
     src = fetchFromGitHub {
       owner = "akkva";
       repo = "GWfox-T";
-      rev = "b040567b70a334e59fa27ee276ea76195c8619aa";
+      rev = "453062f997f4488a8ba0799dca2d87e0bf6da962";
       fetchSubmodules = false;
-      sha256 = "sha256-uXwhMvWQcEtAzGGdlr8hM2lTb85B2xvoyTvvFMcAlU4=";
+      sha256 = "sha256-lmENJLoN23YCOgZFmAUze0WUjhJNmEw8X9LwuwtFWGE=";
     };
-    date = "2026-12-21";
+    date = "2026-12-28";
   };
   keepingyouawake = {
     pname = "keepingyouawake";
@@ -120,26 +120,26 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.7881";
+    version = "0.1.7905";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7881/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-HpNKXOtpTId1xQNCzjVMkRZelEliNpHF/mBHpuo4QnI=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-htsxCTdwcRYp1HDLnnDTTvrouXBhgRNUGH1T2ZN3Kgw=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.7881";
+    version = "0.1.7905";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7881/magpie-cli-linux-amd64";
-      sha256 = "sha256-S3EVNuAg8HUnXTZB9IEMBkZgjmMjMF8pebgN5PNiyFc=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-cli-linux-amd64";
+      sha256 = "sha256-1V9dmHsQsPYODnktUUw3lQ8hzWt851DhofKhAuAt/8M=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.7881";
+    version = "0.1.7905";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7881/magpie-cli-linux-arm64";
-      sha256 = "sha256-Am/iEqQOZjaTmUcBaBz9MD/WL5gSGQlNxo9VPgBWR7k=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-cli-linux-arm64";
+      sha256 = "sha256-OI0hm2qAicEPLNfkY9ek/540141AdCV+2JVUS3JXsN0=";
     };
   };
   openlogi-linux-amd64 = {
