@@ -22,6 +22,14 @@
       sha256 = "sha256-IqMu7gLU1hxNU0naFdlwHq6Eld6FpJlckJAZWsxeOhk=";
     };
   };
+  deepseek-harness-linux-x64 = {
+    pname = "deepseek-harness-linux-x64";
+    version = "0.4.0-rc.1";
+    src = fetchurl {
+      url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-0.4.0-rc.1-linux-x86_64.AppImage";
+      sha256 = "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=";
+    };
+  };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
     version = "2.0.29-next";

@@ -5,7 +5,6 @@ let
     pkgs: path: pkgs.callPackage path { sources = pkgs.callPackage ./_sources/generated.nix { }; };
   darwinPackages = {
     coteditor = ./coteditor.nix;
-    deepseek-harness = ./deepseek-harness.nix;
     flclash = ./flclash.nix;
     keepingyouawake = ./keepingyouawake.nix;
     tailscale-standalone = ./tailscale-standalone.nix;
@@ -29,6 +28,17 @@ builtins.mapAttrs (
     prev.lib.optionalAttrs (prev.stdenv.hostPlatform.isDarwin && prev.stdenv.hostPlatform.isAarch64) {
       fcitx5-macos = call final ./fcitx5-macos.nix;
     };
+
+  deepseek-harness =
+    final: prev:
+    prev.lib.optionalAttrs
+      (builtins.elem prev.stdenv.hostPlatform.system [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ])
+      {
+        deepseek-harness = call final ./deepseek-harness.nix;
+      };
 
   dsh-desktop =
     final: prev:

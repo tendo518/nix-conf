@@ -9,6 +9,12 @@ src.webpage = "https://download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac
 src.regex = "version: ([0-9][0-9A-Za-z.+-]*)"
 fetch.url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-$ver-mac-arm64.zip"
 
+[deepseek-harness-linux-x64]
+# The official Linux desktop build has the same stable-channel feed layout.
+src.webpage = "https://download.deepseek.com/dsh-desk/feeds/linux-x64/stable-linux.yml"
+src.regex = "version: ([0-9][0-9A-Za-z.+-]*)"
+fetch.url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-$ver-linux-x86_64.AppImage"
+
 # DSH Desktop retired its stable channel in favour of "next", and the release
 # asset name carries that channel; ask the product's version API instead.
 [dsh-desktop-amd64]

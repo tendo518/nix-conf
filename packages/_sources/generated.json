@@ -29,6 +29,21 @@
         },
         "version": "0.4.0-rc.1"
     },
+    "deepseek-harness-linux-x64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "deepseek-harness-linux-x64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=",
+            "type": "url",
+            "url": "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-0.4.0-rc.1-linux-x86_64.AppImage"
+        },
+        "version": "0.4.0-rc.1"
+    },
     "dsh-desktop-amd64": {
         "cargoLock": null,
         "date": null,

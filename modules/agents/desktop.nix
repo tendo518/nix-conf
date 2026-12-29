@@ -6,11 +6,13 @@ let
 in
 {
   flake.modules.nixos."agents/desktop" =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
-      environment.systemPackages = common pkgs ++ [
-        pkgs.dsh-desktop # DSH NEXT desktop client, shares ~/.dsh with the CLI
-      ];
+      environment.systemPackages =
+        common pkgs
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+          pkgs.deepseek-harness
+        ];
     };
 
   flake.modules.darwin."agents/desktop" =
