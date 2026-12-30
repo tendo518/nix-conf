@@ -16,18 +16,18 @@
   };
   deepseek-harness = {
     pname = "deepseek-harness";
-    version = "0.4.0-rc.1";
+    version = "0.4.0-rc.2";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.4.0-rc.1-mac-arm64.zip";
-      sha256 = "sha256-IqMu7gLU1hxNU0naFdlwHq6Eld6FpJlckJAZWsxeOhk=";
+      url = "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.4.0-rc.2-mac-arm64.zip";
+      sha256 = "sha256-yGAxtY0CjBwbe7f5IvZvKIkcfM7FWW8Nxw8NN1LPooY=";
     };
   };
   deepseek-harness-linux-x64 = {
     pname = "deepseek-harness-linux-x64";
-    version = "0.4.0-rc.1";
+    version = "0.4.0-rc.2";
     src = fetchurl {
-      url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-0.4.0-rc.1-linux-x86_64.AppImage";
-      sha256 = "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=";
+      url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-0.4.0-rc.2-linux-x86_64.AppImage";
+      sha256 = "sha256-Er1cYKOTscvg/KoqOc4Y5KwKgs4FJLM3SPtmLuBki0s=";
     };
   };
   dsh-desktop-amd64 = {
