@@ -17,6 +17,10 @@
         values.command
         (pkgs.writeShellScriptBin "codex-llm" ''
           export CODEX_HOME="${config.xdg.configHome}/codex"
+          # Codex reads the macOS HTTP proxy but not its bypass list; keep the
+          # Tailscale router out of the system proxy.
+          export NO_PROXY="''${NO_PROXY:+$NO_PROXY,}100.64.0.0/10,100.81.243.74,100.100.100.100,localhost,127.0.0.1"
+          export no_proxy="''${no_proxy:+$no_proxy,}100.64.0.0/10,100.81.243.74,100.100.100.100,localhost,127.0.0.1"
           exec ${lib.getExe pkgs.llm-agents.codex} --no-daemon --profile llm-router "$@"
         '')
       ];
