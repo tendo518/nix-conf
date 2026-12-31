@@ -32,18 +32,18 @@
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.29-next";
+    version = "2.0.31-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-amd64.deb";
-      sha256 = "sha256-4g7L/QrA8BjoKoRDzdjB4AZqG0RyvbHHBWbNYIzaGg8=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.31-next/DSH-NEXT-2.0.31-next-amd64.deb";
+      sha256 = "sha256-qXpyt9bLnk6mv/u6CNOEzlyhEsLSul2/NaHN/ixr52g=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.29-next";
+    version = "2.0.31-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.29-next/DSH-NEXT-2.0.29-next-arm64.deb";
-      sha256 = "sha256-Yxn+3e80loFXaosysETuyAd3NeOzzsvsdvOwYkUUqDk=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.31-next/DSH-NEXT-2.0.31-next-arm64.deb";
+      sha256 = "sha256-ERdugncyYUYRITDqHFCdF9ScL6p/Z+I5KZl1+FS7YnM=";
     };
   };
   fcitx5-macos = {
@@ -120,50 +120,50 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.7905";
+    version = "0.1.8045";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-htsxCTdwcRYp1HDLnnDTTvrouXBhgRNUGH1T2ZN3Kgw=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-p6I97GWoKsiX/CBhQkYjj+Zr20FOWyL6IKXvh8na3QQ=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.7905";
+    version = "0.1.8045";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-cli-linux-amd64";
-      sha256 = "sha256-1V9dmHsQsPYODnktUUw3lQ8hzWt851DhofKhAuAt/8M=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-cli-linux-amd64";
+      sha256 = "sha256-QNIAHXNIXLon/L7A295+ypKKOyQVP19DMcM5xda95vA=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.7905";
+    version = "0.1.8045";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.7905/magpie-cli-linux-arm64";
-      sha256 = "sha256-OI0hm2qAicEPLNfkY9ek/540141AdCV+2JVUS3JXsN0=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-cli-linux-arm64";
+      sha256 = "sha256-ROzuFCLU7Ln3E5vktgyIxuE6d9O1o53ZA2kPYhyw8Sc=";
     };
   };
   openlogi-linux-amd64 = {
     pname = "openlogi-linux-amd64";
-    version = "0.9.0";
+    version = "0.9.1";
     src = fetchurl {
-      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb";
-      sha256 = "sha256-pT1IW6Jdsdxxw9Sfgu7gzpuotEnwWlDxEIlbMQ7yzvs=";
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.1/openlogi-v0.9.1-linux-amd64.deb";
+      sha256 = "sha256-TGrUymjWXlBD+vLsoo59BsGaqO5FRfUn/+WtB2qk3as=";
     };
   };
   openlogi-linux-arm64 = {
     pname = "openlogi-linux-arm64";
-    version = "0.9.0";
+    version = "0.9.1";
     src = fetchurl {
-      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-arm64.deb";
-      sha256 = "sha256-XMaPAmvPd5HcRZOZISAXsXacO15oH5ZWGmRQ2fIXJIw=";
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.1/openlogi-v0.9.1-linux-arm64.deb";
+      sha256 = "sha256-hYsjvdXNTItqK/pLzcDl45coOEDxn+c6Iz7ufbljIh8=";
     };
   };
   openlogi-macos-arm64 = {
     pname = "openlogi-macos-arm64";
-    version = "0.9.0";
+    version = "0.9.1";
     src = fetchurl {
-      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/OpenLogi-v0.9.0-macos-arm64.dmg";
-      sha256 = "sha256-MItnbZS+SMilX0lTzYFpmUXQ2HQNoGiB2Yap8omDcBI=";
+      url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.1/OpenLogi-v0.9.1-macos-arm64.dmg";
+      sha256 = "sha256-Vlcfv7sfHWvWFl/r7rDBsQD99Kx23yLzSeQSvfzSlPA=";
     };
   };
   tailscale-standalone = {
@@ -224,10 +224,10 @@
   };
   zotero = {
     pname = "zotero";
-    version = "11.0";
+    version = "11.0.1";
     src = fetchurl {
-      url = "https://download.zotero.org/client/release/11.0/Zotero-11.0.dmg";
-      sha256 = "sha256-X5rdo8uqBoVxPXQIoDMoqlOVtuYeTfp8BVPoJ2RXSyI=";
+      url = "https://download.zotero.org/client/release/11.0.1/Zotero-11.0.1.dmg";
+      sha256 = "sha256-3vzvMpTyUiBRJtaBFDYkBLz6iCz5/6gbXMI1eK+MFIc=";
     };
   };
 }
