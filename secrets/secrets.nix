@@ -28,4 +28,7 @@ in
   "github-nix-token.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "ssh-hosts.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
   "llm-router-api-key.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
+  # Sunshine Web-UI credentials (hashed, not plaintext): username/salt/password
+  # in sunshine_state.json format. Used as Sunshine's managed credentials_file.
+  "sunshine-state.age".publicKeys = [ tendo ] ++ host-ssh-pubkeys;
 }

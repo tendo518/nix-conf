@@ -19,6 +19,7 @@
       "apps/deskflow"
       "apps/gaming"
       "apps/openlogi"
+      "apps/sunshine"
       "apps/wireshark"
       "desktop/plasma"
       "system/disable-sleep"
