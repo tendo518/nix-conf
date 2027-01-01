@@ -32,18 +32,18 @@
   };
   dsh-desktop-amd64 = {
     pname = "dsh-desktop-amd64";
-    version = "2.0.31-next";
+    version = "2.0.32-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.31-next/DSH-NEXT-2.0.31-next-amd64.deb";
-      sha256 = "sha256-qXpyt9bLnk6mv/u6CNOEzlyhEsLSul2/NaHN/ixr52g=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.32-next/DSH-NEXT-2.0.32-next-amd64.deb";
+      sha256 = "sha256-396bvz9kfyaQ7HbDabqVpiqInWf3cTxNxTFW4snkomE=";
     };
   };
   dsh-desktop-arm64 = {
     pname = "dsh-desktop-arm64";
-    version = "2.0.31-next";
+    version = "2.0.32-next";
     src = fetchurl {
-      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.31-next/DSH-NEXT-2.0.31-next-arm64.deb";
-      sha256 = "sha256-ERdugncyYUYRITDqHFCdF9ScL6p/Z+I5KZl1+FS7YnM=";
+      url = "https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.32-next/DSH-NEXT-2.0.32-next-arm64.deb";
+      sha256 = "sha256-n+cQj0JsUnaPdp0N7lYYDUoAzoT/MF1WdiJIGS7ZGDs=";
     };
   };
   fcitx5-macos = {
@@ -120,26 +120,26 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.8045";
+    version = "0.1.8170";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-p6I97GWoKsiX/CBhQkYjj+Zr20FOWyL6IKXvh8na3QQ=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-edD8oM7gjja84uZoh/IXbcnzVXHuA+ZehnHHHI/dZ54=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.8045";
+    version = "0.1.8170";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-cli-linux-amd64";
-      sha256 = "sha256-QNIAHXNIXLon/L7A295+ypKKOyQVP19DMcM5xda95vA=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-cli-linux-amd64";
+      sha256 = "sha256-Mq/TBg/dQlVk4XmdBQqPe6f4hDl01CKhE5y1UNYEvmo=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.8045";
+    version = "0.1.8170";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-cli-linux-arm64";
-      sha256 = "sha256-ROzuFCLU7Ln3E5vktgyIxuE6d9O1o53ZA2kPYhyw8Sc=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-cli-linux-arm64";
+      sha256 = "sha256-jCeHLFwkm1i4ajpPVnL9JX9NLR8C3q5s4Lt7F48haXI=";
     };
   };
   openlogi-linux-amd64 = {
