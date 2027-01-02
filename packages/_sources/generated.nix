@@ -120,26 +120,26 @@
   };
   magpie-arm64 = {
     pname = "magpie-arm64";
-    version = "0.1.8170";
+    version = "0.1.8218";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-darwin-arm64.dmg";
-      sha256 = "sha256-edD8oM7gjja84uZoh/IXbcnzVXHuA+ZehnHHHI/dZ54=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8218/magpie-darwin-arm64.dmg";
+      sha256 = "sha256-2w4Y/Wt4qSmzfDSj5ZLleQL4Ow/Pp409QC7tgfvqJUU=";
     };
   };
   magpie-cli-linux-amd64 = {
     pname = "magpie-cli-linux-amd64";
-    version = "0.1.8170";
+    version = "0.1.8218";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-cli-linux-amd64";
-      sha256 = "sha256-Mq/TBg/dQlVk4XmdBQqPe6f4hDl01CKhE5y1UNYEvmo=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8218/magpie-cli-linux-amd64";
+      sha256 = "sha256-9gszAogbLsUDG1KShfcS5jvMZZ5+wEy9JL2+4gIjhBw=";
     };
   };
   magpie-cli-linux-arm64 = {
     pname = "magpie-cli-linux-arm64";
-    version = "0.1.8170";
+    version = "0.1.8218";
     src = fetchurl {
-      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8170/magpie-cli-linux-arm64";
-      sha256 = "sha256-jCeHLFwkm1i4ajpPVnL9JX9NLR8C3q5s4Lt7F48haXI=";
+      url = "https://github.com/yetone/magpie-releases/releases/download/v0.1.8218/magpie-cli-linux-arm64";
+      sha256 = "sha256-OOEkEf6RJE9x350/85ehCGqced9/CqfEFBHYtNjVa44=";
     };
   };
   openlogi-linux-amd64 = {
@@ -200,26 +200,26 @@
   };
   winc-linux-arm64 = {
     pname = "winc-linux-arm64";
-    version = "0.4.0";
+    version = "0.4.408";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.4.0-linux-arm64.deb";
-      sha256 = "sha256-pHc2+IxczN3l6TTmQ6ZYYp3kpY89IHJiKy8sBNI9f2Q=";
+      url = "https://winc.si/releases/Winc-0.4.408-linux-arm64.deb";
+      sha256 = "sha256-rsQPLivZHdkgDAyuPCucVu/UC/nJepi0vMD+9w9/Esw=";
     };
   };
   winc-linux-x64 = {
     pname = "winc-linux-x64";
-    version = "0.4.0";
+    version = "0.4.408";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.4.0-linux-x64.deb";
-      sha256 = "sha256-tB8vnRW3zwkChfindV8O4wkXcW4KDrfNOKapNwaKSDQ=";
+      url = "https://winc.si/releases/Winc-0.4.408-linux-x64.deb";
+      sha256 = "sha256-tKpVkBZYhQlzEa31PHWWFpDLCXgRJcL1y4gQcVDGxZk=";
     };
   };
   winc-macos-arm64 = {
     pname = "winc-macos-arm64";
-    version = "0.4.0";
+    version = "0.4.408";
     src = fetchurl {
-      url = "https://winc.si/releases/Winc-0.4.0-macos-arm64.dmg";
-      sha256 = "sha256-LQNL7H+5stGGQF66IJSVHb71pDZsnYchv1qvrap9WIU=";
+      url = "https://winc.si/releases/Winc-0.4.408-macos-arm64.dmg";
+      sha256 = "sha256-7rFXMCjlthTM1/avDNpvKPKwKc9iqhpGXz659eXGMYA=";
     };
   };
   zotero = {
