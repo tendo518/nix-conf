@@ -251,6 +251,21 @@
         },
         "version": "0.1.8218"
     },
+    "nex-linux-x86_64": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "nex-linux-x86_64",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-99iWU8Tc5QBWJKAcAxM7b+0H9gHx26uG/4Up5JmJTxw=",
+            "type": "url",
+            "url": "https://github.com/huacnlee/nex/releases/download/v0.4.0/nex-linux-x86_64.tar.gz"
+        },
+        "version": "0.4.0"
+    },
     "openlogi-linux-amd64": {
         "cargoLock": null,
         "date": null,

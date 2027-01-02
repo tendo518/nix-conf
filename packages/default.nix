@@ -55,6 +55,12 @@ builtins.mapAttrs (
     prev.lib.optionalAttrs (isDarwin || isLinux) { inherit (packages) magpie-cli; }
     // prev.lib.optionalAttrs isDarwin { inherit (packages) magpie; };
 
+  nex =
+    final: prev:
+    prev.lib.optionalAttrs (builtins.elem prev.stdenv.hostPlatform.system [ "x86_64-linux" ]) {
+      nex = call final ./nex.nix;
+    };
+
   openlogi =
     final: prev:
     prev.lib.optionalAttrs

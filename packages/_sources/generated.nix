@@ -142,6 +142,14 @@
       sha256 = "sha256-OOEkEf6RJE9x350/85ehCGqced9/CqfEFBHYtNjVa44=";
     };
   };
+  nex-linux-x86_64 = {
+    pname = "nex-linux-x86_64";
+    version = "0.4.0";
+    src = fetchurl {
+      url = "https://github.com/huacnlee/nex/releases/download/v0.4.0/nex-linux-x86_64.tar.gz";
+      sha256 = "sha256-99iWU8Tc5QBWJKAcAxM7b+0H9gHx26uG/4Up5JmJTxw=";
+    };
+  };
   openlogi-linux-amd64 = {
     pname = "openlogi-linux-amd64";
     version = "0.9.1";

@@ -89,6 +89,12 @@ src.webpage = "https://raw.githubusercontent.com/yetone/magpie/channels/stable.j
 src.regex = '"version":\s*"([0-9.]+)"'
 fetch.url = "https://github.com/yetone/magpie-releases/releases/download/v$ver/magpie-cli-linux-arm64"
 
+# Nex publishes Linux x86_64 only; there is no aarch64-linux artifact.
+[nex-linux-x86_64]
+src.github = "huacnlee/nex"
+src.prefix = "v"
+fetch.url = "https://github.com/huacnlee/nex/releases/download/v$ver/nex-linux-x86_64.tar.gz"
+
 [openlogi-linux-amd64]
 src.github = "AprilNEA/OpenLogi"
 src.prefix = "v"
